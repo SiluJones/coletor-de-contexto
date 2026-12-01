@@ -4,6 +4,10 @@
 > **Cresce**: entradas novas no topo. Registra só o que foi de fato concluído/entregue.
 
 ## [Não lançado]
+
+## [0.3.0] — 2026-12-01
+Ver o que a IA escreveu: o Markdown simples aponta os arquivos de cada resposta, e o `(arquivos).md` traz a versão final deles. A página «Reprocessar» aceita o arquivo arrastado em qualquer lugar.
+
 ### Adicionado
 - Formato «Arquivos escritos pela IA» → `<título> (arquivos).md`, desmarcado por padrão, no popup e no «Reprocessar»: a versão final de cada arquivo que a IA escreveu por ferramenta (`create_file`, `Write`, `str_replace`, `Edit`), rascunhos só pelo nome (caixa «Rascunhos inteiros»), marca de reconstrução parcial, aviso de que escrita por shell fica de fora (DEC-019).
 - `(simples).md` com a lista de arquivos ligada: uma linha «Arquivos escritos» por resposta (DEC-019).
