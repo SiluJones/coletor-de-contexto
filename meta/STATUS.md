@@ -6,7 +6,7 @@
 ---
 
 ## Versão Atual
-**0.3.0** — 2026-12-01 — F2 quase inteira: arquivos escritos pela IA (DEC-019) e o arraste na página inteira do «Reprocessar», além de copiar, bruta como formato e reprocessar. Tag `v0.3.0`; release a publicar pelo dono na página do GitHub. Anterior: 0.2.0 (2026-11-27, tag `v0.2.0`, release de 2026-11-28).
+**0.3.0** — 2026-12-01 — F2 quase inteira: arquivos escritos pela IA (DEC-019) e o arraste na página inteira do «Reprocessar», além de copiar, bruta como formato e reprocessar. Commit `ac2be53`, tag `v0.3.0`; release publicada pelo dono em 2026-12-01 (conferida pela API: «Latest», `.zip` de 13.216 bytes). Anterior: 0.2.0 (2026-11-27).
 
 ## ✅ Funcionando
 - Estrutura do repositório (KCM v1.170.0, desde 2026-12-01, commit `b409e12` — DEC-014, DEC-016, DEC-020) com os `meta/` preenchidos para este projeto. Método C (DEC-016): o chat grava, o dono versiona pelo bloco.
@@ -17,7 +17,7 @@
 - Licença MIT (`LICENSE`).
 - Resposta bruta como formato do «Exportar» (wo0011, DEC-015): conferida pelo dono no navegador em 2026-11-27, itens 1 a 5 ok.
 - «Reprocessar arquivos guardados» (DEC-017, commit `a51da8a`): conferido pelo dono no navegador em 2026-11-27, itens 1 a 5 ok; os arquivos do teste (Hey Mother 3) conferidos pelo chat contra o histórico — `(simples).md` igual fora a data, `.cdc.json` com a conversa idêntica, Lunoda com os 20 blocos iguais.
-- Releases no GitHub: v0.1.0 (2026-11-26) e **v0.2.0 (2026-11-28, «Latest»)**, cada uma com o seu `.zip`, publicadas pelo dono pela página.
+- Releases no GitHub: v0.1.0 (2026-11-26), v0.2.0 (2026-11-28) e **v0.3.0 (2026-12-01, «Latest»)**, cada uma com o seu `.zip`, publicadas pelo dono pela página.
 - Página «Reprocessar» recebe o arraste em qualquer lugar (commit `d956c98`, 0.3.0): testada pelo dono em 2026-11-28.
 - Botão «Exportar» da F1: o dono exportou «CDC 1» e o Lunoda importou; a reexportação do Lunoda é igual (só título e `updatedAt` mudam). Exportações em `CDC/exportacoes-cdc/<AAMMDD-HHMM>/`.
 - Arquivos escritos pela IA (DEC-019, commit `3ac6d13`, 0.3.0): índice no `(simples).md` e `<título> (arquivos).md` no popup e no «Reprocessar»; conferido pelo dono no navegador em 2026-12-01, roteiro itens 1 a 5 ok [relatado pelo dono].
@@ -31,10 +31,9 @@
 - Nada confirmado. **Em observação:** nome do arquivo em outro perfil do Chrome [relatado pelo dono, 2026-10-20]. Não reproduzido: a exportação de «KCM 1» feita no segundo perfil em 2026-10-20 23:41 saiu com o nome certo nos 4 arquivos [medido no disco, `CDC/exportacoes-cdc/261020-2341/`]. Suspeita antiga (extensão de downloads daquele perfil) não testada. Fechar se não voltar.
 
 ## 📋 Backlog (curto prazo)
-- [ ] **Release v0.3.0 no GitHub** — do dono, pela página (a API recusa: «Técnicas específicas» do CEREBRO): tag `v0.3.0`, `.zip` e notas em `CDC/261201-release-v0.3.0-notas.md`. Depois, o chat confere pela API.
 - [ ] Próxima frente de produto, depois da limpeza: a decidir (candidatas: ícone, nome de arquivo configurável, F3 outras IAs).
-- [ ] **Limpeza dos históricos do CDC** (pedido do dono, 2026-12-01; IDEAS): deixar em cada `- Histórico - <projeto> (CDC)/` só a bruta + o `(simples).md`. Vira análise com medição nova antes de mexer em qualquer arquivo; o dono decide.
+- [ ] **Limpeza dos históricos do CDC** (pedido do dono, 2026-12-01): medida e analisada em `meta/analises/261201-ANALISE-limpeza-dos-historicos.md` — 704 arquivos, 102,5 MB saem por movimento para um descarte por área; fidelidade 235/235. Espera o sim do dono.
 - [ ] Ícone próprio da extensão (pedido do dono, IDEAS).
 
 ## 💬 Última conversa
-**2026-12-01** — Conversa de chat 3: merge do KCM v1.170.0 fechado (DEC-020, commit `b409e12`, Instruções coladas no painel, aviso de lido `261201-coletor-de-contexto-leu-02.md` na pasta-pai do KCM, carta e pacote arquivados). Próximo: decidir a frente e a limpeza dos históricos.
+**2026-12-01** — Conversa de chat 3: merge do KCM v1.170.0 (DEC-020), release 0.3.0 publicada e conferida, limpeza dos históricos medida e analisada. Próximo: o sim do dono à análise e a execução por movimento.
