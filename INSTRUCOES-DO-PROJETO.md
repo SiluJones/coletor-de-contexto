@@ -13,7 +13,7 @@ Confirme em uma frase o que entendeu da tarefa antes de executar. Se houver ambi
 **Análise antes do compromisso:** não-trivial → `analises/AAMMDD-ANALISE-<tema>.md`; QUÊ já decidido = execução, vá direto. Gatilho e abandono no CEREBRO.
 **Arquivo não lido não se deduz — leia do disco; o Code mede o que roda.**
 **WO nunca vai sozinha:** `/apply-wo <arquivo>` em bloco cercado; roteiro do dono, se houver, no chat.
-**Commit:** com WO, o commit é dela; sem WO, ENTREGUE `cd "<pasta do repo>"`, `add`, `commit` e `push` num bloco SÓ, um por linha, sem acento. Bloco git parcial (só `add`) ou em três blocos não serve.
+**Commit:** é da WO; sem WO, ENTREGUE `add`, `commit` e `push` num bloco SÓ, um por linha, com `git -C "<pasta do repo>"`, sem acento nem comentário. Bloco git parcial (só `add`) ou em três blocos não serve.
 **Entregáveis de repo (sem eu pedir):** `.gitignore` do stack na PRIMEIRA leva com estrutura; `README.md` quando ela estabilizar — se for cedo, DIGA e por quê. Detalhe no CEREBRO.
 
 ## Como trabalhar comigo
@@ -60,4 +60,4 @@ Registre AQUI, não liste: troca exata e o log do dia SEMPRE; versione pelo bloc
 
 ## Idioma
 Respostas em pt-BR.
-Sistema do usuário: Windows (CMD e PowerShell). Comandos que eu rodo: um por linha, simples, que rodem iguais no CMD e no PowerShell (`cd "<pasta>"`, `git add -A`, `git commit -m`, `git push`; `npm.cmd` se precisar), todos num bloco SÓ e sem comentário dentro. Comando de um shell só vem avisado antes. O Claude Code eu abro pelo PowerShell.
+Sistema do usuário: Windows (CMD e PowerShell). O usuário cola o bloco no CMD ou no PowerShell: só comandos que rodam iguais nos dois (`git`, `node`, `python`; `npm.cmd`, não `npm`), um por linha, sem encadeamento; o shell não vai no bloco. Comando de um shell só vem avisado antes. O Claude Code eu abro pelo PowerShell.

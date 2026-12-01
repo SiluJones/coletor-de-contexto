@@ -363,7 +363,7 @@ Nenhuma permissão nova. O tamanho de imagem é o único ponto em que o reproces
 ---
 
 ## DEC-018 — Blocos para o dono em PowerShell, sem linha de comentário dentro
-**Data:** 2026-11-27 · **Status:** aceita (pedido do dono, nota `261127-1652`; desvio do kit v1.169.0)
+**Data:** 2026-11-27 · **Status:** aceita — emendada por DEC-020 (pedido do dono, nota `261127-1652`; desvio do kit v1.169.0)
 
 ### Contexto
 O kit v1.169.0 manda todo bloco de terminal dizer na 1ª linha para qual shell foi escrito (`REM CMD` ou `# PowerShell`). O primeiro bloco nesse formato (o do commit `a51da8a`) rodou certo, mas o dono não quer texto que não faz nada dentro de algo feito para copiar e colar; e achou o PowerShell mais fácil de abrir no Windows 11 que o CMD. Ele já abre o Claude Code pelo PowerShell.
@@ -404,3 +404,23 @@ A IA escreve arquivos por ferramenta e o `(simples).md` não mostra nada disso. 
 - O `.cdc.json` (modelo inteiro) cresce com o conteúdo escrito; em troca, o reprocessar a partir dele também gera o `(arquivos).md`.
 - Turno em que a IA só escreveu arquivo, antes descartado, agora aparece: no simples com o índice (lista ligada); no Lunoda como bloco da IA vazio — o mesmo que já acontecia com resposta só de pensamento e pensamento desligado (armadilha 18). O dono não importa mais no Lunoda (DEC-015); fica assim.
 - O teste de fidelidade tira o índice e o título que ficaria vazio sem ele: os 140 `(simples).md` guardados são anteriores.
+
+---
+
+## DEC-020 — Template-update do KCM v1.169.0 → v1.170.0: `git -C` no bloco do dono
+**Data:** 2026-12-01 · **Status:** aceita (carta 02 do KCM e pacote `261128-kcm-update-dev-v1.170.0/`; merge pelo `_DELTA.md`)
+
+### Contexto
+O kit v1.170.0 troca o `cd "<pasta>"` que abria o bloco de git por `git -C "<pasta>"` em cada linha: o terminal não para num `cd` que falha, e o resto commita onde ele estava — foi a causa do `d956c98` (um bloco de outro projeto commitou aqui). O kit também absorveu o que a DEC-018 e a emenda pediam: sai a regra «a 1ª linha diz o shell», e o bloco leva só comandos que rodam iguais no CMD e no PowerShell, sem comentário, com `npm.cmd`.
+
+### Decisão
+- Fusão pelo `_DELTA.md` (12 linhas): CEREBRO (3 trechos + carimbo), Instruções (2), `CLAUDE.md` (1); `GUIA-DO-KIT.md` trocado inteiro; carimbo nas 3 skills e no molde de WO. Os 12 trechos entraram; 0 perguntas ao dono. Revogadas: 0 a varrer (projeto já na v1.169.0). Modos: Code sim, marcador presente; ASU e grupo sem marcador. Perfil: nome e SO iguais, o resto vazio (transplante, DEC-014).
+- Três linhas vivas não batiam com o «antes» do delta, porque este projeto já as tinha especializado (DEC-018). Vale o pacote, com o que é só deste projeto transplantado: (1) na linha do sistema nas Instruções saem os exemplos `cd "<pasta>"`, `git add -A`, `git commit -m`, `git push`, e ficam «comando de um shell só vem avisado antes» e «o Claude Code eu abro pelo PowerShell»; (2) o item «Neste projeto» da seção «Ambiente» do CEREBRO deixa de ser «desvio do item acima» e vira complemento, com `git -C` no lugar do `cd`; (3) a linha «Terminal do dono» do `CLAUDE.md` troca os mesmos exemplos pelo `git -C`.
+- A DEC-018 fica emendada por esta: o bloco do dono é `git -C "<pasta>" add -A`, `git -C "<pasta>" commit -m "…"`, `git -C "<pasta>" push`, um por linha, num bloco só.
+
+### Alternativas consideradas
+- **Manter o `cd` (o modelo do print do dono)** — é o que deixou passar o `d956c98`; com o `-C`, a pasta errada vira erro em cada linha.
+- **Merge completo, arquivo por arquivo** — o delta está muito abaixo do teto (12 de 400 linhas), e os arquivos «igual» não mudaram.
+
+### Consequências
+As Instruções mudaram: o merge só fecha quando o dono colar o `INSTRUCOES-DO-PROJETO.md` no painel do Projeto (pendência no STATUS). Os seis carimbos dizem v1.170.0. Nada muda na extensão.

@@ -9,6 +9,7 @@
 - `(simples).md` com a lista de arquivos ligada: uma linha «Arquivos escritos» por resposta (DEC-019).
 
 ### Modificado
+- Kit de contexto (KCM) atualizado de v1.169.0 para v1.170.0: o bloco de git do dono leva `git -C "<pasta>"` em cada linha, no lugar do `cd`; CEREBRO, Instruções e `CLAUDE.md` fundidos pelo `_DELTA.md`, `meta/GUIA-DO-KIT.md` trocado, carimbos das skills e do molde de WO (DEC-020). Nada muda na extensão.
 - Resposta da IA que só escreveu arquivo deixa de ser descartada; resposta sem nada a mostrar não abre título vazio no `(simples).md` (DEC-019).
 - O `.cdc.json` carrega as escritas de arquivo (é o modelo inteiro) (DEC-019).
 
