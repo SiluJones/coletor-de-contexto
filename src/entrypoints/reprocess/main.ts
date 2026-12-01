@@ -15,6 +15,8 @@ const boxes = {
   simpleMd: $<HTMLInputElement>('fmt-simple'),
   lunoda: $<HTMLInputElement>('fmt-lunoda'),
   cdcJson: $<HTMLInputElement>('fmt-cdc'),
+  writtenFiles: $<HTMLInputElement>('fmt-writes'),
+  drafts: $<HTMLInputElement>('opt-drafts'),
   thinking: $<HTMLInputElement>('opt-thinking'),
   files: $<HTMLInputElement>('opt-files'),
 };
@@ -37,7 +39,9 @@ function readBoxes(): ExportSettings {
       simpleMd: boxes.simpleMd.checked,
       cdcJson: boxes.cdcJson.checked,
       raw: settings.formats.raw,
+      writtenFiles: boxes.writtenFiles.checked,
     },
+    includeDrafts: boxes.drafts.checked,
   };
 }
 
@@ -69,6 +73,8 @@ async function main(): Promise<void> {
   boxes.simpleMd.checked = settings.formats.simpleMd;
   boxes.lunoda.checked = settings.formats.lunoda;
   boxes.cdcJson.checked = settings.formats.cdcJson;
+  boxes.writtenFiles.checked = settings.formats.writtenFiles;
+  boxes.drafts.checked = settings.includeDrafts;
   boxes.thinking.checked = settings.includeThinking;
   boxes.files.checked = settings.includeFiles;
   for (const box of Object.values(boxes)) {
@@ -107,7 +113,7 @@ async function main(): Promise<void> {
 
   runButton.addEventListener('click', async () => {
     const s = readBoxes();
-    if (!s.formats.simpleMd && !s.formats.lunoda && !s.formats.cdcJson) {
+    if (!s.formats.simpleMd && !s.formats.lunoda && !s.formats.cdcJson && !s.formats.writtenFiles) {
       return say('Marque ao menos um formato.', 'error');
     }
     runButton.disabled = true;

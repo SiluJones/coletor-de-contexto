@@ -12,8 +12,11 @@ Extensão do Chrome que exporta a conversa aberta no claude.ai para arquivos de 
 | Resposta bruta | `cdc-raw/<título> — claude-<id>-<data>.json` | Guardar sem perda: a resposta da API como veio, com o que a IA fez por ferramenta e os ramos editados |
 | Lunoda | `<título>.json` + `<título>.md` | Importar no Lunoda; um bloco por mensagem (`Prompt`, `Pensamento`, `Claude`) |
 | JSON do CDC | `<título>.cdc.json` | A conversa normalizada inteira (o que os outros formatos usam) |
+| Arquivos escritos pela IA | `<título> (arquivos).md` | Ler o que a IA gravou por ferramenta: a versão final de cada arquivo (rascunhos só pelo nome, salvo a opção «Rascunhos inteiros»). Desmarcado por padrão |
 
 No primeiro uso vêm marcados o Markdown simples e a resposta bruta: um para ler, outro para não perder nada.
+
+Com a lista de arquivos ligada, o Markdown simples mostra numa linha, em cada resposta, os arquivos que a IA escreveu. O conteúdo vai no `(arquivos).md`. Arquivo escrito por comando de shell não entra: só a resposta bruta o guarda.
 
 Opções no popup, lembradas entre usos: **pensamento** (os resumos que o claude.ai mostra) e **lista de arquivos** anexados e gerados (nome, tipo e tamanho — nunca o conteúdo). Só o ramo da conversa que está na tela é exportado.
 

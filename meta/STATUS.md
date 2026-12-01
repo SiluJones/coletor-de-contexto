@@ -23,7 +23,7 @@
 - Formatos e opções da F2 (wo0005, DEC-012): os 4 arquivos saem, as caixas ficam lembradas, e o Lunoda importou o `.json` com pensamento e o devolveu igual (só título e `updatedAt` mudam) — conferido em 2026-10-17.
 
 ## 🔧 Em Progresso
-- **F2:** levas «formatos e opções», «copiar», «resposta bruta» e «reprocessar» entregues e conferidas. Faltam «conteúdo dos artefatos gerados» (a bruta já tem o dado: entradas de ferramenta) e «nome de arquivo configurável» (ROADMAP).
+- **F2:** levas «formatos e opções», «copiar», «resposta bruta» e «reprocessar» entregues e conferidas. **«Arquivos escritos pela IA»** (DEC-019, «Não lançado»): gravada e validada pelo chat em 2026-11-28 — `npm run check` verde (123 testes), fidelidade nos 140 pares, capturas reais, oráculo do Lunoda; falta a conferência do dono no navegador. Falta também «nome de arquivo configurável» (ROADMAP).
 - **Alarme do método C (DEC-016):** erros que chegaram a um commit: 0 · WOs seguidas paradas por conteúdo: 0. Incidente externo, fora da conta: o commit `d956c98` (2026-11-27 18:41) foi feito neste repositório por outra sessão do Claude Code (`session_011ThgauW9c7g7b1vQB4YLA5`) com a mensagem de outro projeto («compra da A1 na eFacini…»); o conteúdo são as 6 mudanças do chat, íntegras (conferido). Já empurrado; histórico não reescrito.
 
 ## ❌ Quebrado / Com Problema
@@ -31,8 +31,9 @@
 
 ## 📋 Backlog (curto prazo)
 - [ ] Colar o `INSTRUCOES-DO-PROJETO.md` no painel do Projeto (a linha do bloco simples, emenda da DEC-018).
-- [ ] Próxima frente de produto: a decidir (candidatas no ROADMAP/IDEAS: ícone, conteúdo dos artefatos, F3 outras IAs).
+- [ ] Conferir no navegador os arquivos escritos pela IA (DEC-019): exportar uma conversa com arquivos com a caixa «Arquivos escritos pela IA» ligada; reprocessar uma bruta guardada com ela.
+- [ ] Próxima frente de produto depois disso: a decidir (candidatas: ícone, nome de arquivo configurável, F3 outras IAs).
 - [ ] Ícone próprio da extensão (pedido do dono, IDEAS).
 
 ## 💬 Última conversa
-**2026-11-28** — Conversa de chat 2: v0.2.0 publicada (conferida pela API); arraste na página inteira testado; commit `d956c98` com mensagem de outro projeto, avisado ao KCM. Próximo: a próxima frente (recomendada: o conteúdo dos arquivos criados pela IA no `(simples).md`, começando pela medição).
+**2026-11-28** — Conversa de chat 2: v0.2.0 publicada (conferida pela API); arraste na página inteira testado; commit `d956c98` com mensagem de outro projeto, avisado ao KCM; arquivos escritos pela IA medidos, analisados e implementados (DEC-019). Próximo: a conferência do dono no navegador.

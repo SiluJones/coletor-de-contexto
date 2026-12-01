@@ -31,6 +31,8 @@ const boxes = {
   simpleMd: $<HTMLInputElement>('fmt-simple'),
   cdcJson: $<HTMLInputElement>('fmt-cdc'),
   raw: $<HTMLInputElement>('fmt-raw'),
+  writtenFiles: $<HTMLInputElement>('fmt-writes'),
+  drafts: $<HTMLInputElement>('opt-drafts'),
   thinking: $<HTMLInputElement>('opt-thinking'),
   files: $<HTMLInputElement>('opt-files'),
 };
@@ -50,7 +52,9 @@ function readBoxes(): ExportSettings {
       simpleMd: boxes.simpleMd.checked,
       cdcJson: boxes.cdcJson.checked,
       raw: boxes.raw.checked,
+      writtenFiles: boxes.writtenFiles.checked,
     },
+    includeDrafts: boxes.drafts.checked,
   };
 }
 
@@ -62,6 +66,8 @@ function writeBoxes(s: ExportSettings): void {
   boxes.simpleMd.checked = s.formats.simpleMd;
   boxes.cdcJson.checked = s.formats.cdcJson;
   boxes.raw.checked = s.formats.raw;
+  boxes.writtenFiles.checked = s.formats.writtenFiles;
+  boxes.drafts.checked = s.includeDrafts;
 }
 
 /** Baixa um texto como arquivo (caminho relativo a Downloads). */

@@ -45,7 +45,8 @@ describe('buildExportDownloads (formatos escolhidos)', () => {
   const all = {
     includeThinking: true,
     includeFiles: true,
-    formats: { lunoda: true, simpleMd: true, cdcJson: true, raw: true },
+    includeDrafts: false,
+    formats: { lunoda: true, simpleMd: true, cdcJson: true, raw: true, writtenFiles: false },
   };
   const out = buildExportDownloads(
     structuredClone(SYNTHETIC_CLAUDE_RAW),
@@ -67,7 +68,7 @@ describe('buildExportDownloads (formatos escolhidos)', () => {
   it('so Lunoda -> os 2 do Lunoda, iguais aos do buildLunodaExport', () => {
     const onlyLunoda = {
       ...DEFAULT_SETTINGS,
-      formats: { lunoda: true, simpleMd: false, cdcJson: false, raw: false },
+      formats: { lunoda: true, simpleMd: false, cdcJson: false, raw: false, writtenFiles: false },
     };
     const d = buildExportDownloads(
       structuredClone(SYNTHETIC_CLAUDE_RAW),
@@ -100,7 +101,10 @@ describe('buildExportDownloads (formatos escolhidos)', () => {
   });
 
   it('nenhum formato normalizado marcado (so a bruta) -> nenhum arquivo aqui', () => {
-    const none = { ...all, formats: { lunoda: false, simpleMd: false, cdcJson: false, raw: true } };
+    const none = {
+      ...all,
+      formats: { lunoda: false, simpleMd: false, cdcJson: false, raw: true, writtenFiles: false },
+    };
     expect(buildExportDownloads(structuredClone(SYNTHETIC_CLAUDE_RAW), none, ctx()).files).toEqual(
       [],
     );

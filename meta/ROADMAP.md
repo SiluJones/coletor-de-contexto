@@ -28,7 +28,7 @@
 **Critério de conclusão:** critérios de aceite de `specs/261017-f2-opcoes-e-formatos.md` verdes e as levas abaixo entregues.
 - [x] Opções de pensamento e arquivos (DEC-005), lembradas entre usos (wo0005, DEC-012).
 - [x] Formatos «simples» pedidos pelo dono: Markdown simples e JSON do CDC, escolhidos no popup (wo0005, DEC-012).
-- [ ] Conteúdo textual de artefatos gerados.
+- [x] Conteúdo textual de artefatos gerados: arquivos escritos pela IA, índice no simples e `(arquivos).md` (DEC-019); falta a conferência do dono no navegador.
 - [x] Copiar para a área de transferência (wo0007, DEC-013).
 - [ ] Nome de arquivo configurável.
 - [x] Resposta bruta como formato do «Exportar» (wo0011, DEC-015).

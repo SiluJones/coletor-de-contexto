@@ -15,11 +15,15 @@ export interface ExportFormats {
   cdcJson: boolean;
   /** Resposta bruta da API, como veio: o unico formato sem perda (DEC-015). */
   raw: boolean;
+  /** `<titulo> (arquivos).md`: a versao final dos arquivos que a IA escreveu (DEC-019). */
+  writtenFiles: boolean;
 }
 
 /** Tudo o que o popup lembra. */
 export interface ExportSettings extends ExportOptions {
   formats: ExportFormats;
+  /** No «(arquivos).md», incluir o conteudo dos rascunhos (senao, so o nome) — DEC-019. */
+  includeDrafts: boolean;
 }
 
 /** Chave no `chrome.storage.local`. */
@@ -28,7 +32,14 @@ export const SETTINGS_KEY = 'cdc.exportSettings';
 /** Primeiro uso: Markdown simples + resposta bruta (DEC-015), sem pensamento, com arquivos (DEC-008). */
 export const DEFAULT_SETTINGS: Readonly<ExportSettings> = Object.freeze({
   ...DEFAULT_EXPORT_OPTIONS,
-  formats: Object.freeze({ lunoda: false, simpleMd: true, cdcJson: false, raw: true }),
+  formats: Object.freeze({
+    lunoda: false,
+    simpleMd: true,
+    cdcJson: false,
+    raw: true,
+    writtenFiles: false,
+  }),
+  includeDrafts: false,
 });
 
 const bool = (v: unknown, fallback: boolean): boolean => (typeof v === 'boolean' ? v : fallback);
@@ -52,7 +63,9 @@ export function parseSettings(raw: unknown): ExportSettings {
       simpleMd: bool(f.simpleMd, d.formats.simpleMd),
       cdcJson: bool(f.cdcJson, d.formats.cdcJson),
       raw: bool(f.raw, d.formats.raw),
+      writtenFiles: bool(f.writtenFiles, d.formats.writtenFiles),
     },
+    includeDrafts: bool(o.includeDrafts, d.includeDrafts),
   };
 }
 
@@ -61,5 +74,5 @@ export function parseSettings(raw: unknown): ExportSettings {
  * ela sai como veio, mesmo quando o formato do site mudou e o normalizador falharia.
  */
 export function needsNormalization(formats: ExportFormats): boolean {
-  return formats.lunoda || formats.simpleMd || formats.cdcJson;
+  return formats.lunoda || formats.simpleMd || formats.cdcJson || formats.writtenFiles;
 }

@@ -10,7 +10,8 @@ import { parseSavedFile, reprocessFile, reprocessFolder } from './reprocess';
 const all = {
   includeThinking: true,
   includeFiles: true,
-  formats: { lunoda: true, simpleMd: true, cdcJson: true, raw: true },
+  includeDrafts: false,
+  formats: { lunoda: true, simpleMd: true, cdcJson: true, raw: true, writtenFiles: false },
 };
 const ctx = () => ({ newId: syntheticIds(), now: SYNTHETIC_NOW });
 const fixture = (name: string) =>
@@ -31,7 +32,7 @@ describe('reprocessFile', () => {
   it('JSON do CDC da fixture -> Markdown simples igual a fixture', () => {
     const simple = {
       ...all,
-      formats: { lunoda: false, simpleMd: true, cdcJson: false, raw: false },
+      formats: { lunoda: false, simpleMd: true, cdcJson: false, raw: false, writtenFiles: false },
     };
     const r = reprocessFile(
       fixture('sintetico-claude.cdc.json'),
@@ -48,7 +49,7 @@ describe('reprocessFile', () => {
   it('a caixa «Resposta bruta» nao gera arquivo no reprocessar', () => {
     const onlyRaw = {
       ...all,
-      formats: { lunoda: false, simpleMd: false, cdcJson: false, raw: true },
+      formats: { lunoda: false, simpleMd: false, cdcJson: false, raw: true, writtenFiles: false },
     };
     const r = reprocessFile(JSON.stringify(SYNTHETIC_CLAUDE_RAW), onlyRaw, ctx());
     expect(r.ok && r.files).toEqual([]);
@@ -97,6 +98,10 @@ describe.skipIf(!pairsDir)('fidelidade em historico real (CDC_REPROCESS_PAIRS_DI
   const normalize = (s: string) =>
     s
       .replace(/ · \*\*Exportada em:\*\* [^\n]*/, '')
+      // O indice «Arquivos escritos» (DEC-019) e posterior aos historicos guardados.
+      .replace(/\n\n\*\*Arquivos escritos:\*\*[^\n]*(?=\n)/g, '')
+      // Turno que so escreveu arquivo era descartado antes da DEC-019: sem o indice, o titulo fica vazio.
+      .replace(/\n## [^\n]+ · \d+\n(?=\n---|\n?$)/g, '')
       .replace(/^(- `[^`]+` — image), [\d,]+ (B|KB|MB)$/gm, '$1');
 
   it('a pasta tem ao menos um par bruta + (simples).md', () => {

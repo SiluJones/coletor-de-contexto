@@ -84,9 +84,12 @@ interface Message {
   thinking: string[];        // blocos de pensamento, em ordem
   attachments: FileRef[];    // anexados pelo usuário
   generated: FileRef[];      // criados pela IA (artefatos, arquivos)
+  writes?: FileWrite[];      // escritos pela IA por ferramenta, em ordem (DEC-019)
+  presented?: string[];      // caminhos apresentados ao usuário (present_files)
   createdAt?: string;
 }
 interface FileRef { name: string; kind: string; size?: number; textContent?: string; }
+interface FileWrite { path: string; kind: 'create' | 'edit'; text?: string; oldText?: string; newText?: string; replaceAll?: boolean; }
 ```
 
 ### Formato Lunoda — medido nos pares do oráculo (`mapsmith 12`, `sintetico-lunoda`, `sintetico-lunoda-ia`; 2026-10-16)
@@ -124,6 +127,7 @@ interface FileRef { name: string; kind: string; size?: number; textContent?: str
 - **Markdown simples** — `<título> (simples).md`: `# título`; lista com Link, IA (modelo), Criada em · Exportada em, Turnos; por turno `---`, `## Você · N` (texto + «Arquivos anexados») e `## Claude · N` (`### Pensamento (resumo)` opcional, texto, «Arquivos gerados»). Segue as opções. Datas locais `dd/mm/aa HH:MM`.
 - **JSON do CDC** — `<título>.cdc.json`: `{"format": "coletor-de-contexto", "version": 1, "exportedAt": …, "conversation": …}`, 2 espaços e quebra de linha no fim. O `conversation` é o modelo canônico inteiro; ignora as opções.
 - **Resposta bruta** (DEC-015) — `cdc-raw/<título> — claude-<uuid8>-<AAAAMMDDTHHMMSSZ>.json`: o texto da API byte a byte. É o único formato sem perda: guarda as entradas e resultados de ferramenta (os arquivos que a IA escreveu), os ramos editados e o conteúdo extraído dos anexos, que o normalizador descarta. O popup a salva ANTES de normalizar. Padrão de primeiro uso: Markdown simples + resposta bruta.
+- **Arquivos escritos pela IA** (DEC-019) — `<título> (arquivos).md`, desmarcado por padrão: a versão final de cada arquivo escrito por `create_file`/`Write`/`str_replace`/`Edit`, na ordem; rascunho (`/home/claude/`, `/tmp/`, não apresentado) só pelo nome, salvo «Rascunhos inteiros»; edição que não fecha marcada; arquivo de fora só com os trechos; shell fora. No `(simples).md`, com a lista de arquivos, uma linha «Arquivos escritos» por resposta.
 - **Reprocessar** (DEC-017) — página `reprocess.html`: arquivos guardados (resposta bruta ou JSON do CDC versão 1) → os formatos marcados, com os nomes do «Exportar», em `Downloads/cdc-reprocessado/<AAMMDD-HHMM>/`.
 - O popup lembra formatos e opções em `chrome.storage.local` (`cdc.exportSettings`). Os downloads caem em `Downloads/`; o dono guarda as exportações reais em `CDC/exportacoes-cdc/<AAMMDD-HHMM>/` (uma subpasta por exportação, hora local), fora do repo.
 
@@ -141,6 +145,7 @@ interface FileRef { name: string; kind: string; size?: number; textContent?: str
 - «Copiar conversa» (Markdown simples) e «Copiar última resposta» (texto cru), sem permissão nova — DEC-013.
 - Resposta bruta como formato do «Exportar», salva antes de normalizar; padrão «simples + bruta»; sem botão de depuração — DEC-015.
 - Reprocessar numa página da extensão, a partir da bruta ou do `.cdc.json`; «Exportar» e «Reprocessar» geram pela mesma função (`buildConversationDownloads`) — DEC-017.
+- Arquivos escritos pela IA: índice no simples, conteúdo final em `(arquivos).md` à parte, shell fora — DEC-019.
 
 ## Armadilhas Conhecidas (o que NÃO fazer)
 1. **Tratar endpoint interno como contrato** — `/api/organizations/...` (Claude) e `/backend-api/...` (ChatGPT) não são documentados e mudam sem aviso → isolar cada um num adapter, com fixture e teste, e mostrar erro claro («formato da plataforma mudou») em vez de exportar meia conversa.

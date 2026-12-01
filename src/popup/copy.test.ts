@@ -9,7 +9,8 @@ import { DEFAULT_SETTINGS } from './settings';
 const all = {
   includeThinking: true,
   includeFiles: true,
-  formats: { lunoda: false, simpleMd: false, cdcJson: false, raw: false },
+  includeDrafts: false,
+  formats: { lunoda: false, simpleMd: false, cdcJson: false, raw: false, writtenFiles: false },
 };
 const ctx = { now: SYNTHETIC_NOW, timeZone: 'America/Sao_Paulo' };
 const raw = () => structuredClone(SYNTHETIC_CLAUDE_RAW);

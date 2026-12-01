@@ -13,13 +13,15 @@
  *
  * O texto de pedido e resposta entra como veio (markdown); por isso os titulos da conversa usam `##`
  * e o texto pode ter os seus proprios titulos dentro. Pensamento e listas de arquivos seguem as
- * mesmas opcoes do Lunoda.
+ * mesmas opcoes do Lunoda; com a lista de arquivos ligada, cada resposta ganha tambem a linha
+ * «Arquivos escritos» (DEC-019).
  */
 
 import { formatLunodaLocal } from '../core/dates';
 import type { Conversation, ExportOptions, FileRef } from '../core/model';
 import { PLATFORM_LABEL } from '../core/model';
 import { formatFileSize } from './lunoda-build';
+import { writesIndexLine } from './written-files';
 
 /** Dados da exportacao que nao estao na conversa. */
 export interface SimpleMdContext {
@@ -69,12 +71,19 @@ export function renderSimpleMarkdown(
     if (options.includeFiles) lines.push(...fileList('Arquivos anexados', t.user.attachments));
     const r = t.assistant;
     if (!r) continue;
-    lines.push(`## ${ai} · ${t.index}`, '');
+    const body: string[] = [];
     if (options.includeThinking && r.thinking.length > 0) {
-      lines.push('### Pensamento (resumo)', '', r.thinking.join('\n\n'), '');
+      body.push('### Pensamento (resumo)', '', r.thinking.join('\n\n'), '');
     }
-    if (r.text) lines.push(r.text, '');
-    if (options.includeFiles) lines.push(...fileList('Arquivos gerados', r.generated));
+    if (r.text) body.push(r.text, '');
+    if (options.includeFiles) {
+      body.push(...fileList('Arquivos gerados', r.generated));
+      // Indice do que a IA escreveu por ferramenta neste turno; o conteudo vai no «(arquivos).md» (DEC-019).
+      const index = writesIndexLine(r);
+      if (index) body.push(index, '');
+    }
+    // Resposta sem nada a mostrar com estas opcoes (ex.: so escreveu arquivo, lista desligada): sem titulo vazio.
+    if (body.length > 0) lines.push(`## ${ai} · ${t.index}`, '', ...body);
   }
   return lines.join('\n');
 }

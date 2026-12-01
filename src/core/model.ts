@@ -27,6 +27,22 @@ export interface FileRef {
   textContent?: string;
 }
 
+/**
+ * Uma escrita de arquivo feita pela IA por ferramenta (DEC-019): criar o arquivo inteiro, ou trocar
+ * um trecho. So o que a ferramenta recebeu como argumento; escrita por comando de shell nao entra.
+ */
+export interface FileWrite {
+  /** Caminho como a ferramenta recebeu (ex.: `/mnt/user-data/outputs/STATUS.md`). */
+  path: string;
+  /** `create`: o arquivo inteiro em `text`. `edit`: troca de `oldText` por `newText`. */
+  kind: 'create' | 'edit';
+  text?: string;
+  oldText?: string;
+  newText?: string;
+  /** A edicao troca todas as ocorrencias, nao so uma. */
+  replaceAll?: boolean;
+}
+
 /** Uma mensagem (do usuario ou da IA). */
 export interface Message {
   /** Texto em markdown, como a plataforma devolve. */
@@ -39,6 +55,10 @@ export interface Message {
   generated: FileRef[];
   /** Instante da mensagem (ISO 8601 UTC), quando a plataforma informa. */
   createdAt?: string;
+  /** Escritas de arquivo da IA nesta mensagem, em ordem (DEC-019). Ausente quando nao houve. */
+  writes?: FileWrite[];
+  /** Caminhos que a IA apresentou ao usuario nesta mensagem (DEC-019). Ausente quando nao houve. */
+  presented?: string[];
 }
 
 /** Um turno: o pedido do usuario e a resposta da IA a ele. */

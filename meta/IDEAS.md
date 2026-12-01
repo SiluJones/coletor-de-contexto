@@ -44,6 +44,12 @@ Obsidian com front matter próprio, HTML. Cada um é só mais um exportador (DEC
 
 ### 2026-11-27 — Reprocessar uma pasta inteira
 Na página «Reprocessar», escolher uma pasta (`webkitdirectory`) em vez de arquivos — por exemplo um `- Histórico - <projeto> (CDC)` inteiro, com o `cdc-raw/` dentro. Fora da primeira leva (DEC-017); volta se escolher arquivo a arquivo pesar.
+### 2026-11-28 — Extrair os arquivos escritos para uma pasta
+Os arquivos escritos pela IA como arquivos de verdade (`<título> (arquivos)/…`), não dentro de um `.md`. Opção 3 da análise de 2026-11-28, fora da DEC-019: até 77 downloads por conversa (ou dependência para zip) e arquivo com edição não aplicada sairia quebrado sem aviso. Volta se o dono precisar reaproveitar código direto do histórico.
+
+### 2026-11-28 — Escrita por shell no `(arquivos).md`
+Metade das entradas de ferramenta são comandos de shell (heredoc, `python - <<`). Reconhecer o caso simples (`cat > arquivo <<'EOF'`) daria parte desses arquivos; o resto não é reconstruível. Fora da DEC-019; medir quantos são heredoc simples antes de decidir.
+
 ### 2026-10-16 — Incluir as chamadas de ferramenta (opção)
 As respostas de trabalho do Claude têm centenas de `tool_use`/`tool_result` (até 696 numa captura). Hoje ficam de fora (DEC-011); uma opção poderia listá-las resumidas (nome da ferramenta + uma linha) para quem quiser o rastro completo.
 
@@ -57,6 +63,7 @@ As respostas de trabalho do Claude têm centenas de `tool_use`/`tool_result` (at
 ---
 
 ## ✅ Concluídas
+- **Conteúdo dos arquivos que a IA escreve** (frente da F2, pedida pelo dono em 2026-11-28) — implementado em 2026-11-28 (DEC-019): índice no `(simples).md` e `<título> (arquivos).md`.
 - **Reprocessar a partir do JSON do CDC** (ideia de 2026-10-17; a fonte passou a ser a resposta bruta, DEC-015) — implementado em 2026-11-27 (DEC-017): página `reprocess.html`, aceita a bruta e o `.cdc.json`.
 - **Botão de depuração «salvar resposta bruta»** — implementado na wo0003 (DEC-010), visível em todo build durante a F1. Substituído em 2026-11-26 pela caixa «Resposta bruta» do «Exportar» (wo0011, DEC-015).
 - **Preencher `p-ia` sozinho** — implementado na wo0004 (DEC-011): na entrada e nos blocos da IA, como o dono marcava à mão.

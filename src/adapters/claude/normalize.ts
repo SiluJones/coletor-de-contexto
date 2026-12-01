@@ -12,7 +12,7 @@
  * - Pode haver duas mensagens seguidas da IA (continuacao, ou mensagem vazia): viram UMA resposta.
  */
 
-import type { Conversation, FileRef, Message, Turn } from '../../core/model';
+import type { Conversation, FileRef, FileWrite, Message, Turn } from '../../core/model';
 
 /** Erro de formato: a plataforma mudou a resposta e o adaptador nao reconhece mais. */
 export class ClaudeFormatError extends Error {
@@ -76,7 +76,54 @@ function thinkingText(c: Obj): string {
     .join('\n');
 }
 
-/** Uma mensagem bruta -> Message (ferramentas ficam de fora: `tool_use`/`tool_result`). */
+const s = (o: Obj, k: string): string | undefined =>
+  typeof o[k] === 'string' ? (o[k] as string) : undefined;
+
+/**
+ * Escrita de arquivo de um `tool_use`, quando a ferramenta e uma das que escrevem (DEC-019):
+ * `create_file` e `Write` criam; `str_replace` e `Edit` trocam um trecho. Outras ferramentas, ou
+ * argumento faltando, devolvem null — e a mensagem segue sem essa escrita.
+ */
+function fileWrite(c: Obj): FileWrite | null {
+  const input = isObj(c.input) ? c.input : {};
+  const path = s(input, 'path') ?? s(input, 'file_path');
+  if (!path) return null;
+  switch (c.name) {
+    case 'create_file':
+    case 'Write': {
+      const text = s(input, 'file_text') ?? s(input, 'content');
+      return text === undefined ? null : { path, kind: 'create', text };
+    }
+    case 'str_replace':
+    case 'Edit': {
+      const oldText = s(input, 'old_str') ?? s(input, 'old_string');
+      const newText = s(input, 'new_str') ?? s(input, 'new_string') ?? '';
+      if (oldText === undefined) return null;
+      return {
+        path,
+        kind: 'edit',
+        oldText,
+        newText,
+        ...(input.replace_all === true ? { replaceAll: true } : {}),
+      };
+    }
+    default:
+      return null;
+  }
+}
+
+/** Caminhos de um `present_files` (o que a IA entregou ao usuario na tela). */
+function presentedPaths(c: Obj): string[] {
+  const input = isObj(c.input) ? c.input : {};
+  return c.name === 'present_files' && Array.isArray(input.filepaths)
+    ? input.filepaths.filter((p): p is string => typeof p === 'string')
+    : [];
+}
+
+/**
+ * Uma mensagem bruta -> Message. Das ferramentas (`tool_use`/`tool_result`) so entram as escritas de
+ * arquivo e o que foi apresentado ao usuario (DEC-019); o resto fica na resposta bruta.
+ */
 function toMessage(m: Obj, where: string): { sender: 'human' | 'assistant'; msg: Message } {
   const sender = m.sender;
   if (sender !== 'human' && sender !== 'assistant') {
@@ -84,6 +131,8 @@ function toMessage(m: Obj, where: string): { sender: 'human' | 'assistant'; msg:
   }
   const texts: string[] = [];
   const thinking: string[] = [];
+  const writes: FileWrite[] = [];
+  const presented: string[] = [];
   list(m, 'content', where).forEach((c, i) => {
     if (!isObj(c)) throw new ClaudeFormatError(`${where}.content[${i}] nao e objeto`);
     if (c.type === 'text') {
@@ -92,6 +141,10 @@ function toMessage(m: Obj, where: string): { sender: 'human' | 'assistant'; msg:
     } else if (c.type === 'thinking') {
       const t = thinkingText(c);
       if (t !== '') thinking.push(t);
+    } else if (c.type === 'tool_use' && sender === 'assistant') {
+      const w = fileWrite(c);
+      if (w) writes.push(w);
+      presented.push(...presentedPaths(c));
     }
   });
   const files = fileRefs(m, where);
@@ -104,6 +157,8 @@ function toMessage(m: Obj, where: string): { sender: 'human' | 'assistant'; msg:
       attachments: sender === 'human' ? files : [],
       generated: sender === 'assistant' ? files : [],
       ...(createdAt ? { createdAt } : {}),
+      ...(writes.length ? { writes } : {}),
+      ...(presented.length ? { presented } : {}),
     },
   };
 }
@@ -112,7 +167,8 @@ const isEmpty = (m: Message): boolean =>
   m.text === '' &&
   m.thinking.length === 0 &&
   m.attachments.length === 0 &&
-  m.generated.length === 0;
+  m.generated.length === 0 &&
+  !m.writes?.length;
 
 /** Junta a continuacao de uma resposta na resposta anterior do mesmo turno. */
 function merge(a: Message, b: Message): Message {
@@ -122,6 +178,12 @@ function merge(a: Message, b: Message): Message {
     attachments: [...a.attachments, ...b.attachments],
     generated: [...a.generated, ...b.generated],
     ...(a.createdAt ? { createdAt: a.createdAt } : {}),
+    ...(a.writes?.length || b.writes?.length
+      ? { writes: [...(a.writes ?? []), ...(b.writes ?? [])] }
+      : {}),
+    ...(a.presented?.length || b.presented?.length
+      ? { presented: [...(a.presented ?? []), ...(b.presented ?? [])] }
+      : {}),
   };
 }
 

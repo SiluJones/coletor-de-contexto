@@ -68,6 +68,63 @@ describe('normalizeClaudeConversation (sintetico)', () => {
   });
 });
 
+describe('normalizeClaudeConversation (escritas de arquivo — DEC-019)', () => {
+  const raw = structuredClone(SYNTHETIC_CLAUDE_RAW) as unknown as {
+    chat_messages: { uuid: string; sender: string; content: unknown[] }[];
+    current_leaf_message_uuid: string;
+  };
+  const use = (name: string, input: Record<string, unknown>) => ({
+    type: 'tool_use',
+    id: name,
+    name,
+    input,
+  });
+  // Acrescenta escritas a resposta do turno 1: a mensagem da IA cujo texto e o comeco dela.
+  const c0 = normalizeClaudeConversation(structuredClone(SYNTHETIC_CLAUDE_RAW));
+  const reply1 = c0.turns[0]!.assistant!.text;
+  const textOf = (m: { content: unknown[] }) =>
+    m.content
+      .map((x) => x as { type?: string; text?: string })
+      .filter((x) => x.type === 'text' && x.text)
+      .map((x) => x.text!);
+  const firstReply = raw.chat_messages.find(
+    (m) => m.sender === 'assistant' && textOf(m).length > 0 && reply1.startsWith(textOf(m)[0]!),
+  )!;
+  firstReply.content.push(
+    use('create_file', { path: '/mnt/user-data/outputs/a.md', file_text: 'A', description: 'x' }),
+    use('Write', { file_path: 'C:/repo/b.ts', content: 'B' }),
+    use('str_replace', { path: '/mnt/user-data/outputs/a.md', old_str: 'A', new_str: 'AA' }),
+    use('Edit', {
+      file_path: 'C:/repo/b.ts',
+      old_string: 'B',
+      new_string: 'BB',
+      replace_all: true,
+    }),
+    use('present_files', { filepaths: ['/mnt/user-data/outputs/a.md'] }),
+    use('create_file', { path: '/sem/texto.md' }),
+    use('bash_tool', { command: 'cat > x <<EOF' }),
+  );
+  const c = normalizeClaudeConversation(raw);
+
+  it('extrai create_file, Write, str_replace e Edit, e o que foi apresentado; o resto fica de fora', () => {
+    expect(c.turns[0]!.assistant!.writes).toEqual([
+      { path: '/mnt/user-data/outputs/a.md', kind: 'create', text: 'A' },
+      { path: 'C:/repo/b.ts', kind: 'create', text: 'B' },
+      { path: '/mnt/user-data/outputs/a.md', kind: 'edit', oldText: 'A', newText: 'AA' },
+      { path: 'C:/repo/b.ts', kind: 'edit', oldText: 'B', newText: 'BB', replaceAll: true },
+    ]);
+    expect(c.turns[0]!.assistant!.presented).toEqual(['/mnt/user-data/outputs/a.md']);
+  });
+
+  it('sem escrita, a mensagem nao ganha os campos (o JSON do CDC antigo nao muda)', () => {
+    expect(
+      c0.turns.every(
+        (t) => t.assistant?.writes === undefined && t.assistant?.presented === undefined,
+      ),
+    ).toBe(true);
+  });
+});
+
 describe('normalizeClaudeConversation (formato quebrado)', () => {
   const broken = (mutate: (r: Record<string, unknown>) => void) => {
     const raw = structuredClone(SYNTHETIC_CLAUDE_RAW) as unknown as Record<string, unknown>;
@@ -120,7 +177,9 @@ describe.skipIf(!capturesDir)('capturas reais (CDC_CLAUDE_CAPTURES_DIR)', () => 
       expect(t.user.text !== '' || t.user.attachments.length > 0).toBe(true);
       if (t.assistant) {
         const a = t.assistant;
-        expect(a.text !== '' || a.generated.length > 0 || a.thinking.length > 0).toBe(true);
+        expect(
+          a.text !== '' || a.generated.length > 0 || a.thinking.length > 0 || !!a.writes?.length,
+        ).toBe(true);
       }
     }
     if (c.turns.some((t) => t.assistant)) {

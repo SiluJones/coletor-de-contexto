@@ -381,3 +381,26 @@ O kit v1.169.0 manda todo bloco de terminal dizer na 1ª linha para qual shell f
 CEREBRO («Ambiente»), Instruções e `CLAUDE.md` dizem PowerShell; as Instruções voltam ao painel. Feedback ao KCM no aviso de lido da carta 01 e no IDEAS.
 
 **Emenda (2026-11-27, mesmo dia):** o dono mostrou o modelo que quer (print `Captura de tela 2026-11-26 104723.png`, bloco de outro projeto): `cd "<pasta>"`, `git add -A`, `git commit -m "…"`, `git push`, um por linha — roda igual no CMD e no PowerShell, sem nada exclusivo de um shell. Os encadeamentos do PowerShell (`if ($LASTEXITCODE -eq 0) { … }`, `Set-Location`) saem: complicam um bloco que só precisa ser colado, e a validação que justificaria parar no erro o chat já roda antes, numa cópia. Ficam: um bloco só, sem comentário dentro, e `npm.cmd` quando o dono precisar rodar `npm`.
+
+---
+
+## DEC-019 — Arquivos escritos pela IA: índice no simples e `(arquivos).md` à parte
+**Data:** 2026-11-28 · **Status:** aceita (opção 2 da análise `meta/analises/261128-ANALISE-arquivos-escritos-pela-ia.md`, aprovada pelo dono; spec `specs/261128-f2-arquivos-escritos.md`)
+
+### Contexto
+A IA escreve arquivos por ferramenta e o `(simples).md` não mostra nada disso. Medido nas 140 brutas: 122 conversas criam 2.016 arquivos, 2,1× o texto da IA (p90 9,6×); metade em rascunho; 54% das edições são em arquivos que a conversa não criou; shell é 48,6% das entradas de ferramenta.
+
+### Decisão
+- O modelo canônico ganha, em `Message`, `writes` (`FileWrite`: caminho, `create`/`edit`, texto ou trecho antes/depois, `replace_all`) e `presented` (caminhos de `present_files`), opcionais. O normalizador os lê de `create_file`/`Write` e `str_replace`/`Edit`, só nas respostas da IA. Resposta só com escrita deixa de ser «vazia».
+- `(simples).md`, com a lista de arquivos ligada: uma linha «**Arquivos escritos:** …» por resposta, nome curto, criado vence editado. Resposta sem nada a mostrar não abre título.
+- Formato novo `<título> (arquivos).md`, **desmarcado por padrão**, no popup e no «Reprocessar»: versão final de cada arquivo, na ordem em que apareceu; edição aplicada só quando o trecho é único (ou `replace_all`), senão «⚠ Reconstrução parcial»; arquivo de fora só com os trechos; rascunho só pelo nome, com a caixa «Rascunhos inteiros»; aviso fixo de que shell fica de fora.
+
+### Alternativas consideradas
+- **Tudo dentro do `(simples).md`** — ~3× no total, 10× no p90; deixa de ser leitura.
+- **Extrair para uma pasta de arquivos** — até 77 downloads por conversa, caminho Linux no Windows, arquivo quebrado sem aviso. Fica como ideia.
+- **Só os apresentados** — perde o trabalho de bastidor.
+
+### Consequências
+- O `.cdc.json` (modelo inteiro) cresce com o conteúdo escrito; em troca, o reprocessar a partir dele também gera o `(arquivos).md`.
+- Turno em que a IA só escreveu arquivo, antes descartado, agora aparece: no simples com o índice (lista ligada); no Lunoda como bloco da IA vazio — o mesmo que já acontecia com resposta só de pensamento e pensamento desligado (armadilha 18). O dono não importa mais no Lunoda (DEC-015); fica assim.
+- O teste de fidelidade tira o índice e o título que ficaria vazio sem ele: os 140 `(simples).md` guardados são anteriores.

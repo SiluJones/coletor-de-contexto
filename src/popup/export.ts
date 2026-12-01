@@ -15,6 +15,7 @@ import {
 import { renderLunodaJson } from '../exporters/lunoda-json';
 import { renderLunodaMd } from '../exporters/lunoda-md';
 import { renderSimpleMarkdown } from '../exporters/simple-md';
+import { renderWrittenFiles } from '../exporters/written-files';
 import type { ExportSettings } from './settings';
 
 /** Os dois arquivos do Lunoda e o nome-base (titulo da conversa, seguro para o Windows). */
@@ -70,7 +71,8 @@ export interface ConversationDownloads {
 
 /**
  * Monta os arquivos dos formatos que dependem da conversa normalizada, com nomes que comecam pelo
- * titulo: `<titulo>.json` + `<titulo>.md` (Lunoda), `<titulo> (simples).md` e `<titulo>.cdc.json`.
+ * titulo: `<titulo>.json` + `<titulo>.md` (Lunoda), `<titulo> (simples).md`, `<titulo>.cdc.json` e
+ * `<titulo> (arquivos).md` (so quando a IA escreveu arquivos — DEC-019).
  * A resposta bruta NAO passa por aqui: o popup a salva antes, com `rawDownloadFile` (DEC-015).
  * Nenhum desses formatos marcado -> lista vazia.
  * @throws ClaudeFormatError quando o formato da resposta mudou.
@@ -114,6 +116,17 @@ export function buildConversationDownloads(
       content: renderCdcJson(conversation, ctx.now),
       mime: 'application/json',
     });
+  }
+  if (settings.formats.writtenFiles) {
+    // So sai quando a conversa escreveu algum arquivo (DEC-019).
+    const md = renderWrittenFiles(
+      conversation,
+      { includeDrafts: settings.includeDrafts },
+      { now: ctx.now, timeZone },
+    );
+    if (md !== null) {
+      files.push({ filename: `${baseName} (arquivos).md`, content: md, mime: 'text/markdown' });
+    }
   }
   return { baseName, turns: conversation.turns.length, files };
 }

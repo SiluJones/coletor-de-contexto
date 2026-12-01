@@ -6,7 +6,8 @@ describe('parseSettings', () => {
     expect(parseSettings(undefined)).toEqual({
       includeThinking: false,
       includeFiles: true,
-      formats: { lunoda: false, simpleMd: true, cdcJson: false, raw: true },
+      formats: { lunoda: false, simpleMd: true, cdcJson: false, raw: true, writtenFiles: false },
+      includeDrafts: false,
     });
   });
 
@@ -14,7 +15,8 @@ describe('parseSettings', () => {
     const saved = {
       includeThinking: true,
       includeFiles: false,
-      formats: { lunoda: false, simpleMd: true, cdcJson: true, raw: false },
+      formats: { lunoda: false, simpleMd: true, cdcJson: true, raw: false, writtenFiles: true },
+      includeDrafts: true,
     };
     expect(parseSettings(saved)).toEqual(saved);
   });
@@ -22,7 +24,7 @@ describe('parseSettings', () => {
   it('completa campo ausente ou com tipo errado com o padrao, sem lancar', () => {
     expect(parseSettings({ includeThinking: 'sim', formats: { lunoda: true } })).toEqual({
       ...DEFAULT_SETTINGS,
-      formats: { lunoda: true, simpleMd: true, cdcJson: false, raw: true },
+      formats: { lunoda: true, simpleMd: true, cdcJson: false, raw: true, writtenFiles: false },
     });
     expect(parseSettings('lixo')).toEqual(parseSettings(undefined));
   });
@@ -38,15 +40,23 @@ describe('parseSettings', () => {
       simpleMd: true,
       cdcJson: true,
       raw: true,
+      writtenFiles: false,
     });
   });
 
   it('so a bruta nao precisa normalizar; qualquer outro formato precisa', () => {
-    const none = { lunoda: false, simpleMd: false, cdcJson: false, raw: false };
+    const none = {
+      lunoda: false,
+      simpleMd: false,
+      cdcJson: false,
+      raw: false,
+      writtenFiles: false,
+    };
     expect(needsNormalization({ ...none, raw: true })).toBe(false);
     expect(needsNormalization({ ...none, simpleMd: true })).toBe(true);
     expect(needsNormalization({ ...none, lunoda: true })).toBe(true);
     expect(needsNormalization({ ...none, cdcJson: true })).toBe(true);
+    expect(needsNormalization({ ...none, writtenFiles: true })).toBe(true);
   });
 
   it('o padrao nao pode ser alterado por engano', () => {

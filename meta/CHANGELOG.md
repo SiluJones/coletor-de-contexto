@@ -4,7 +4,13 @@
 > **Cresce**: entradas novas no topo. Registra só o que foi de fato concluído/entregue.
 
 ## [Não lançado]
+### Adicionado
+- Formato «Arquivos escritos pela IA» → `<título> (arquivos).md`, desmarcado por padrão, no popup e no «Reprocessar»: a versão final de cada arquivo que a IA escreveu por ferramenta (`create_file`, `Write`, `str_replace`, `Edit`), rascunhos só pelo nome (caixa «Rascunhos inteiros»), marca de reconstrução parcial, aviso de que escrita por shell fica de fora (DEC-019).
+- `(simples).md` com a lista de arquivos ligada: uma linha «Arquivos escritos» por resposta (DEC-019).
+
 ### Modificado
+- Resposta da IA que só escreveu arquivo deixa de ser descartada; resposta sem nada a mostrar não abre título vazio no `(simples).md` (DEC-019).
+- O `.cdc.json` carrega as escritas de arquivo (é o modelo inteiro) (DEC-019).
 - Página «Reprocessar»: a página inteira recebe o arquivo arrastado, não só a caixa pontilhada (pedido do dono, 2026-11-27).
 
 ## [0.2.0] — 2026-11-27
