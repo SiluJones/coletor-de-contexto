@@ -13,7 +13,7 @@ Leia `meta/CEREBRO.md` → o doc de contexto do projeto (ex.: `meta/CONTEXT.md`)
 - Instalação limpa: `npm ci` (usa o `package-lock.json`). Projeto WXT sem entrypoint falha no `npm install` (armadilha 8 do CONTEXT).
 - Mudou `src/exporters/`? Rode também o oráculo privado do Lunoda (DEC-009): `CDC_LUNODA_ORACLE_DIR=../oraculo-lunoda npx vitest run src/exporters/lunoda-golden.test.ts` — pares exportados pelo Lunoda em `CDC/oraculo-lunoda/`, fora do repo. O `npm test` comum pula esse bloco.
 - `src/adapters/claude/fetch-raw.ts` é injetado na aba do claude.ai: nada de import ou constante de fora dentro de `fetchClaudeConversationRaw` (armadilha 14 do CONTEXT).
-- Mudou `src/adapters/claude/`? Rode também as capturas reais (DEC-011): `CDC_CLAUDE_CAPTURES_DIR=../capturas-claude/cdc-raw npx vitest run src/adapters/claude/normalize.test.ts` — respostas brutas do claude.ai fora do repo; nenhuma pode virar turno vazio.
+- Mudou `src/adapters/claude/`? Rode também as capturas reais (DEC-011): `CDC_CLAUDE_CAPTURES_DIR="<pasta cdc-raw de um histórico>" npx vitest run src/adapters/claude/normalize.test.ts` — respostas brutas do claude.ai fora do repo (as dos históricos `- Histórico - <projeto> (CDC)/cdc-raw/`, DEC-021); nenhuma pode virar turno vazio. A cobertura inteira (todas as brutas dos históricos numa pasta de atalhos) é do chat.
 - Mudou o reprocessar (`src/popup/reprocess.ts`)? Rode também a fidelidade num histórico real (DEC-017): `CDC_REPROCESS_PAIRS_DIR="<pasta - Histórico - … (CDC)>" npx vitest run src/popup/reprocess.test.ts` — o reprocessado tem de ser igual ao `(simples).md` guardado.
 - Mudança só de doc (meta/) NÃO precisa de build; a rede é o `git diff`.
 - Adicione seus comandos de build/teste ao `allow` de `.claude/settings.json`.

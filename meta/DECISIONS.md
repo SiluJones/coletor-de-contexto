@@ -424,3 +424,23 @@ O kit v1.170.0 troca o `cd "<pasta>"` que abria o bloco de git por `git -C "<pas
 
 ### Consequências
 As Instruções mudaram: o merge só fecha quando o dono colar o `INSTRUCOES-DO-PROJETO.md` no painel do Projeto (pendência no STATUS). Os seis carimbos dizem v1.170.0. Nada muda na extensão.
+
+---
+
+## DEC-021 — Históricos do CDC só com bruta + simples; as brutas dos históricos viram o corpus de teste
+**Data:** 2026-12-01 · **Status:** aceita (opção 2 da análise `meta/analises/261201-ANALISE-limpeza-dos-historicos.md`, aprovada pelo dono: «aprovo a opção 2 por movimento»)
+
+### Contexto
+Os históricos dos projetos tinham os 5 formatos de antes da DEC-015. Medido em 2026-12-01: 64 pastas, 1.186 arquivos, 549 MB; o reprocessar refaz o `(simples).md` de todas as 235 brutas com fidelidade total. Na pasta-pai do CDC, `capturas-claude/` (7 brutas de outubro, de conversas que têm bruta mais nova nos históricos) e `exportacoes-cdc/` (exportações de outubro de duas conversas) tinham ficado redundantes.
+
+### Decisão
+- Em todos os históricos ficam a bruta e o `(simples).md` de cada conversa. Saem, por movimento para `<área>/_descarte-cdc-261201/` (caminho original preservado, `_LISTA.txt` em cada uma), o Lunoda `.json`, o Lunoda `.md` e o `.cdc.json` que tenham bruta, e os `.cdc.json` soltos em subpastas de tópico com bruta ao lado: 721 arquivos, 103,2 MB, em 12 áreas. Ficam as exceções sem bruta (1 `.cdc.json`, 4 Lunoda `.md`). A pasta de histórico sem `(CDC)` no nome ganhou o sufixo. O dono apaga os descartes quando quiser.
+- O teste do normalizador (`CDC_CLAUDE_CAPTURES_DIR`) passa a ler as brutas dos históricos; a cobertura inteira é uma pasta de atalhos montada pelo chat. `capturas-claude/`, `exportacoes-cdc/`, `cdc-reprocessado/` e a cópia avulsa da bruta do Hey Mother 3 foram para `CDC/-para-excluir/`. `oraculo-lunoda/` fica: é o único gabarito do exportador Lunoda.
+- Fecha a observação do nome de arquivo no segundo perfil do Chrome (2026-10-20): não voltou em seis semanas.
+
+### Alternativas consideradas
+- **Apagar direto** — sem volta; o movimento custa o mesmo e deixa a janela de conferência.
+- **Compactar as brutas em `.zip`** — o «Reprocessar» não lê `.zip`. A compressão do NTFS fica adiada.
+
+### Consequências
+Históricos de 549 MB para 447 MB. Depois do movimento: 241 `(simples).md`, 236 brutas, 1 `.cdc.json` e 4 Lunoda `.md`; teste do reprocessar sobre os pares e do normalizador sobre as 237 brutas: 500 testes verdes. `CLAUDE.md`, CONTEXT, CEREBRO («Técnicas») e GLOSSARY passam a apontar para os históricos.

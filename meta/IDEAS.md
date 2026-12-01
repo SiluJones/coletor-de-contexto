@@ -21,9 +21,6 @@ Registrar os arquivos que o usuário anexa e os que a IA gera — ou ignorá-los
 ### 2026-10 — Lunoda importar o `.md` no futuro
 Hoje o Lunoda importa só `.json`. Os marcadores `<!-- CONTEUDO:INICIO/FIM -->` do MD já permitem um importador. A mudança é no Lunoda, não aqui.
 
-### 2026-12-01 — Limpar e padronizar os históricos do CDC
-Nos projetos atuais, as pastas `- Histórico - <projeto> (CDC)/` guardam até 5 arquivos por conversa (exportados antes da DEC-015). O dono quer ficar só com o padrão atual, para economizar espaço e não duplicar [relatado pelo dono, 2026-12-01]. Proposta do chat: manter a bruta + o `(simples).md`; mover para `_to_delete/` o Lunoda `.json`/`.md` e o `.cdc.json` que tenham bruta (refazem-se pelo «Reprocessar», DEC-017); a conversa sem bruta («My Little Lady 3») fica como está; bruta repetida da mesma conversa fica só a mais nova, se a mais nova contiver a antiga [proposto pelo assistente]. Medido em 2026-11-27: 284,1 MB, dos quais 57,1 MB são os três formatos que sairiam; as brutas são 209,5 MB e não encolhem sem perda. Antes: análise com medição nova (exportações depois de 27/11), contagem de brutas repetidas e lista arquivo a arquivo. **[2026-12-01] Virou análise:** `meta/analises/261201-ANALISE-limpeza-dos-historicos.md`.
-
 ---
 
 ## 🤖 Ideias Ativas — Assistente
@@ -66,6 +63,7 @@ As respostas de trabalho do Claude têm centenas de `tool_use`/`tool_result` (at
 ---
 
 ## ✅ Concluídas
+- **Limpar e padronizar os históricos do CDC** (pedido do dono, 2026-12-01) — feito em 2026-12-01 (DEC-021, análise `meta/analises/261201-ANALISE-limpeza-dos-historicos.md`): bruta + `(simples).md` em todos os históricos; o resto movido para um descarte por área. Adiada: compressão do NTFS nas brutas.
 - **Conteúdo dos arquivos que a IA escreve** (frente da F2, pedida pelo dono em 2026-11-28) — implementado em 2026-11-28 (DEC-019): índice no `(simples).md` e `<título> (arquivos).md`.
 - **Reprocessar a partir do JSON do CDC** (ideia de 2026-10-17; a fonte passou a ser a resposta bruta, DEC-015) — implementado em 2026-11-27 (DEC-017): página `reprocess.html`, aceita a bruta e o `.cdc.json`.
 - **Botão de depuração «salvar resposta bruta»** — implementado na wo0003 (DEC-010), visível em todo build durante a F1. Substituído em 2026-11-26 pela caixa «Resposta bruta» do «Exportar» (wo0011, DEC-015).

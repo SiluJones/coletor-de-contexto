@@ -1,6 +1,6 @@
 # ANALISE — Limpar e padronizar os históricos do CDC
 
-> **Status:** Em discussao
+> **Status:** Implementada — aprovada pelo dono em 2026-12-01 («aprovo a opção 2 por movimento») e feita no mesmo dia: DEC-021
 > **Data:** 2026-12-01 (data de criacao; nao muda depois)
 
 ## Problema
