@@ -11,6 +11,9 @@
 ### Modificado
 - Resposta da IA que só escreveu arquivo deixa de ser descartada; resposta sem nada a mostrar não abre título vazio no `(simples).md` (DEC-019).
 - O `.cdc.json` carrega as escritas de arquivo (é o modelo inteiro) (DEC-019).
+
+### Conferido
+- Arquivos escritos pela IA: exportar, conversa sem escrita, reprocessar uma bruta e caixa lembrada — conferidos pelo dono no navegador em 2026-12-01 [relatado pelo dono].
 - Página «Reprocessar»: a página inteira recebe o arquivo arrastado, não só a caixa pontilhada (pedido do dono, 2026-11-27).
 
 ## [0.2.0] — 2026-11-27

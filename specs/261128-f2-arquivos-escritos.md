@@ -23,7 +23,7 @@ A IA escreve arquivos por ferramenta (`create_file`, `Write`, `str_replace`, `Ed
 - [x] Arquivo que a conversa não criou: só os trechos antes/depois, por turno.
 - [x] Rascunho (pasta de trabalho, não apresentado): só o nome; com a caixa «Rascunhos inteiros», o conteúdo.
 - [x] `npm run check` verde; fidelidade nos 140 pares (o índice e o turno só de escrita são as únicas diferenças, tiradas na normalização); capturas reais sem conversa vazia; oráculo do Lunoda igual.
-- [ ] No navegador (dono): exportar uma conversa com arquivos com a caixa nova ligada, e reprocessar uma bruta guardada com ela.
+- [x] No navegador (dono): exportar uma conversa com arquivos com a caixa nova ligada, e reprocessar uma bruta guardada com ela — ok em 2026-12-01 [relatado pelo dono].
 
 ## Plataformas e formatos afetados
 - `src/core/model.ts` (`FileWrite`; `writes` e `presented` opcionais em `Message`), `src/adapters/claude/normalize.ts`.
