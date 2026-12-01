@@ -30,7 +30,7 @@
 - [x] Formatos «simples» pedidos pelo dono: Markdown simples e JSON do CDC, escolhidos no popup (wo0005, DEC-012).
 - [x] Conteúdo textual de artefatos gerados: arquivos escritos pela IA, índice no simples e `(arquivos).md` (DEC-019), conferido pelo dono em 2026-12-01.
 - [x] Copiar para a área de transferência (wo0007, DEC-013).
-- [ ] Nome de arquivo configurável.
+- [x] Nome de arquivo configurável — na forma de subpasta com modelo em `Downloads` (DEC-022), mais o ícone próprio; entregue em 2026-12-01, roteiro do dono pendente.
 - [x] Resposta bruta como formato do «Exportar» (wo0011, DEC-015).
 - [x] Reprocessar arquivos guardados (DEC-017), conferido pelo dono em 2026-11-27.
 

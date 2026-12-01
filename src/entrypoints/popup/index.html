@@ -31,6 +31,17 @@
         display: block;
         margin-top: 3px;
       }
+      #opt-folder {
+        box-sizing: border-box;
+        width: 100%;
+        margin-top: 3px;
+        font: inherit;
+      }
+      .hint {
+        margin: 3px 0 0;
+        font-size: 11px;
+        color: #57606a;
+      }
       #status[data-kind='ok'] {
         color: #1a7f37;
       }
@@ -75,6 +86,15 @@
         <label><input type="checkbox" id="opt-thinking" /> Pensamento (resumos)</label>
         <label><input type="checkbox" id="opt-files" /> Lista de arquivos</label>
         <label><input type="checkbox" id="opt-drafts" /> Rascunhos inteiros (em «arquivos»)</label>
+      </fieldset>
+      <fieldset>
+        <legend>Pasta em Downloads</legend>
+        <label for="opt-folder">Modelo da subpasta</label>
+        <input type="text" id="opt-folder" spellcheck="false" autocomplete="off" />
+        <p class="hint">
+          {projeto} = título sem o número do fim · {título} = título inteiro · vazio = direto em
+          Downloads
+        </p>
       </fieldset>
       <button id="export" type="button">Exportar</button>
       <div class="row">

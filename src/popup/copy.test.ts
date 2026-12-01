@@ -10,6 +10,7 @@ const all = {
   includeThinking: true,
   includeFiles: true,
   includeDrafts: false,
+  folderTemplate: '',
   formats: { lunoda: false, simpleMd: false, cdcJson: false, raw: false, writtenFiles: false },
 };
 const ctx = { now: SYNTHETIC_NOW, timeZone: 'America/Sao_Paulo' };

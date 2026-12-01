@@ -9,9 +9,6 @@
 ### 2026-10 — Suporte a outras IAs (ChatGPT, Gemini…)
 Além do Claude, coletar do ChatGPT, do Gemini e de outras. Viável: ChatGPT por API interna, Gemini só por DOM (mais frágil). Planejado na F3 do ROADMAP. O dono perguntou de novo em 2026-11-09 (nota `261109-0952`); resposta: sim — o modelo canônico já separa a plataforma do formato (DEC-002, DEC-003), cada IA é um adaptador novo.
 
-### 2026-11-09 — Ícone próprio da extensão
-Trocar o «C» cinza genérico por um ícone que identifique o Coletor de Contexto na barra do Chrome (nota `261109-0952`). Pede os PNGs 16/32/48/128 em `public/icon/` (convenção do WXT) e um desenho original.
-
 ### 2026-10 — Capturar o pensamento da IA
 Incluir o processo de pensamento quando a plataforma o expõe. Coberto por DEC-005 e DEC-008: bloco próprio «Pensamento», desligado por padrão.
 
@@ -63,6 +60,8 @@ As respostas de trabalho do Claude têm centenas de `tool_use`/`tool_result` (at
 ---
 
 ## ✅ Concluídas
+- **Ícone próprio da extensão** (pedido do dono, nota `261109-0952`) — feito em 2026-12-01 (DEC-022): proposta B, «conversa vira página», de quatro num canvas de design.
+- **Exportar já na pasta do histórico** (proposta do chat, 2026-12-01; a forma escolhida do «nome de arquivo configurável») — feito em 2026-12-01 (DEC-022): subpasta com modelo, padrão `- Histórico - {projeto} (CDC)`.
 - **Limpar e padronizar os históricos do CDC** (pedido do dono, 2026-12-01) — feito em 2026-12-01 (DEC-021, análise `meta/analises/261201-ANALISE-limpeza-dos-historicos.md`): bruta + `(simples).md` em todos os históricos; o resto movido para um descarte por área. Adiada: compressão do NTFS nas brutas.
 - **Conteúdo dos arquivos que a IA escreve** (frente da F2, pedida pelo dono em 2026-11-28) — implementado em 2026-11-28 (DEC-019): índice no `(simples).md` e `<título> (arquivos).md`.
 - **Reprocessar a partir do JSON do CDC** (ideia de 2026-10-17; a fonte passou a ser a resposta bruta, DEC-015) — implementado em 2026-11-27 (DEC-017): página `reprocess.html`, aceita a bruta e o `.cdc.json`.

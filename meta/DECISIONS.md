@@ -444,3 +444,25 @@ Os históricos dos projetos tinham os 5 formatos de antes da DEC-015. Medido em 
 
 ### Consequências
 Históricos de 549 MB para 447 MB. Depois do movimento: 241 `(simples).md`, 236 brutas, 1 `.cdc.json` e 4 Lunoda `.md`; teste do reprocessar sobre os pares e do normalizador sobre as 237 brutas: 500 testes verdes. `CLAUDE.md`, CONTEXT, CEREBRO («Técnicas») e GLOSSARY passam a apontar para os históricos.
+
+---
+
+## DEC-022 — Exportação numa subpasta com modelo; ícone «conversa vira página»
+**Data:** 2026-12-01 · **Status:** aceita (escolhas do dono: «Ícone b, e no nome de arquivo vamos de (1) subpasta com modelo»; spec `specs/261201-f2-subpasta-e-icone.md`)
+
+### Contexto
+O «nome de arquivo configurável» da F2 nunca teve forma definida. O que dói no uso real é o destino, não o nome: a exportação cai solta em `Downloads` e o dono a leva à mão para `- Histórico - <projeto> (CDC)/` (DEC-015, DEC-021). A extensão usava o ícone genérico do Chrome.
+
+### Decisão
+- Preferência `folderTemplate`, padrão `- Histórico - {projeto} (CDC)`; `{projeto}` = título sem o número do fim, `{título}` = título inteiro; `/` cria níveis; vazio = direto em `Downloads`. Vale para todos os arquivos do «Exportar», a bruta em `<subpasta>/cdc-raw/`. Partes puras em `src/popup/folder.ts`.
+- Ícone: proposta B de quatro (canvas de design de 2026-12-01), PNG de 16/32/48/128 px em `public/icon/`, fonte SVG em `src/assets/icon/`; o de 16 px sem a linha de baixo.
+
+### Alternativas consideradas
+- **Modelo do nome do arquivo** (opção 2) — não resolve o mover à mão; o nome atual já começa pelo título.
+- **Gravar direto na pasta do projeto** — a API de downloads do Chrome só grava dentro de `Downloads`.
+- **Ícone gerado por IA de imagem** — raster com ruído e ilegível em 16 px; o SVG é exato em todo tamanho.
+
+### Consequências
+- Quem já usava a extensão passa a exportar na subpasta no primeiro uso depois da atualização (preferência sem o campo ganha o padrão); apagar o modelo devolve o comportamento antigo.
+- O «Reprocessar» continua em `Downloads/cdc-reprocessado/`; o «Copiar» não muda.
+- Os arquivos gravados pelo chat chegam ao disco com metadados de procedência (C2PA) embutidos pela plataforma; a imagem é a mesma.

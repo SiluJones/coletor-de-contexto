@@ -4,6 +4,7 @@
  */
 
 import { DEFAULT_EXPORT_OPTIONS, type ExportOptions } from '../core/model';
+import { DEFAULT_FOLDER_TEMPLATE } from './folder';
 
 /** Formatos que o botao «Exportar» baixa. */
 export interface ExportFormats {
@@ -24,6 +25,8 @@ export interface ExportSettings extends ExportOptions {
   formats: ExportFormats;
   /** No «(arquivos).md», incluir o conteudo dos rascunhos (senao, so o nome) — DEC-019. */
   includeDrafts: boolean;
+  /** Modelo da subpasta em Downloads (`{projeto}`, `{titulo}`); vazio = direto em Downloads — DEC-022. */
+  folderTemplate: string;
 }
 
 /** Chave no `chrome.storage.local`. */
@@ -40,6 +43,7 @@ export const DEFAULT_SETTINGS: Readonly<ExportSettings> = Object.freeze({
     writtenFiles: false,
   }),
   includeDrafts: false,
+  folderTemplate: DEFAULT_FOLDER_TEMPLATE,
 });
 
 const bool = (v: unknown, fallback: boolean): boolean => (typeof v === 'boolean' ? v : fallback);
@@ -66,6 +70,8 @@ export function parseSettings(raw: unknown): ExportSettings {
       writtenFiles: bool(f.writtenFiles, d.formats.writtenFiles),
     },
     includeDrafts: bool(o.includeDrafts, d.includeDrafts),
+    // Vazio e escolha valida (sem subpasta); so outro tipo volta ao padrao.
+    folderTemplate: typeof o.folderTemplate === 'string' ? o.folderTemplate : d.folderTemplate,
   };
 }
 

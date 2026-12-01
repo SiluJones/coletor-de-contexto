@@ -36,7 +36,7 @@ coletor-de-contexto/
 └── src/                         # F1 (scaffold: wo0001)
     ├── entrypoints/             # popup, content script, background (convenção WXT) · `reprocess/` (página «Reprocessar», DEC-017)
     ├── adapters/claude/         # url.ts (reconhece a conversa) · fetch-raw.ts (busca bruta, injetada na aba) · normalize.ts (resposta → Conversation)
-    ├── popup/                   # partes puras do popup: export.ts (resposta → arquivos dos formatos marcados) · copy.ts (texto do «Copiar») · settings.ts (preferências) · raw-dump.ts (formato «Resposta bruta») · reprocess.ts (reconhece o arquivo guardado e gera os formatos)
+    ├── popup/                   # partes puras do popup: export.ts (resposta → arquivos dos formatos marcados) · copy.ts (texto do «Copiar») · settings.ts (preferências) · folder.ts (subpasta em Downloads, DEC-022) · raw-dump.ts (formato «Resposta bruta») · reprocess.ts (reconhece o arquivo guardado e gera os formatos)
     ├── core/                    # model.ts (modelo canônico), ids.ts, dates.ts; testes *.test.ts ao lado
     ├── exporters/               # lunoda-types.ts · lunoda-build.ts (Conversation → entrada) · lunoda-json.ts · lunoda-md.ts · simple-md.ts · cdc-json.ts
     └── tests/                   # synthetic-conversation.ts + fixtures/ (par sintético do Lunoda; respostas do Claude, sintéticas, depois das capturas)
@@ -129,7 +129,7 @@ interface FileWrite { path: string; kind: 'create' | 'edit'; text?: string; oldT
 - **Resposta bruta** (DEC-015) — `cdc-raw/<título> — claude-<uuid8>-<AAAAMMDDTHHMMSSZ>.json`: o texto da API byte a byte. É o único formato sem perda: guarda as entradas e resultados de ferramenta (os arquivos que a IA escreveu), os ramos editados e o conteúdo extraído dos anexos, que o normalizador descarta. O popup a salva ANTES de normalizar. Padrão de primeiro uso: Markdown simples + resposta bruta.
 - **Arquivos escritos pela IA** (DEC-019) — `<título> (arquivos).md`, desmarcado por padrão: a versão final de cada arquivo escrito por `create_file`/`Write`/`str_replace`/`Edit`, na ordem; rascunho (`/home/claude/`, `/tmp/`, não apresentado) só pelo nome, salvo «Rascunhos inteiros»; edição que não fecha marcada; arquivo de fora só com os trechos; shell fora. No `(simples).md`, com a lista de arquivos, uma linha «Arquivos escritos» por resposta.
 - **Reprocessar** (DEC-017) — página `reprocess.html`: arquivos guardados (resposta bruta ou JSON do CDC versão 1) → os formatos marcados, com os nomes do «Exportar», em `Downloads/cdc-reprocessado/<AAMMDD-HHMM>/`.
-- O popup lembra formatos e opções em `chrome.storage.local` (`cdc.exportSettings`). Os downloads caem em `Downloads/`; o dono guarda as exportações reais — a bruta e o `(simples).md` — no histórico de cada projeto, `- Histórico - <projeto> (CDC)/` (a bruta em `cdc-raw/`), fora do repo (DEC-015, DEC-021).
+- O popup lembra formatos, opções e o modelo da subpasta em `chrome.storage.local` (`cdc.exportSettings`). O «Exportar» grava em `Downloads/<subpasta>/`, padrão `- Histórico - {projeto} (CDC)` (`{projeto}` = título sem o número do fim; vazio = direto em `Downloads`; DEC-022) — pronto para ir ao histórico do projeto, onde o dono guarda a bruta e o `(simples).md` (DEC-015, DEC-021). Ícone: `public/icon/` (16/32/48/128 px), fonte em `src/assets/icon/`.
 
 ## Arquitetura — pontos-chave
 - Extensão MV3, não userscript nem app desktop — DEC-001.

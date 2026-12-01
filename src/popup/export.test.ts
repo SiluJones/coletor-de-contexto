@@ -46,6 +46,7 @@ describe('buildExportDownloads (formatos escolhidos)', () => {
     includeThinking: true,
     includeFiles: true,
     includeDrafts: false,
+    folderTemplate: '',
     formats: { lunoda: true, simpleMd: true, cdcJson: true, raw: true, writtenFiles: false },
   };
   const out = buildExportDownloads(

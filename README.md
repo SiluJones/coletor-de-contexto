@@ -39,13 +39,13 @@ Depois, em `chrome://extensions`: ligue o **Modo do desenvolvedor**, clique em *
 
 1. Abra uma conversa em `claude.ai/chat/…`.
 2. Clique no ícone do Coletor de Contexto, marque os formatos e as opções.
-3. **Exportar** — os arquivos caem em `Downloads/`, com o título da conversa na frente do nome.
+3. **Exportar** — os arquivos caem em `Downloads/- Histórico - <projeto> (CDC)/`, com o título da conversa na frente do nome; `<projeto>` é o título sem o número do fim («Mapoteca 23» → «Mapoteca»). O modelo da subpasta muda em **Pasta em Downloads** (`{projeto}`, `{título}`; vazio = direto em `Downloads`).
 
 **Copiar conversa** põe a conversa inteira em Markdown simples na área de transferência (com as mesmas opções); **Copiar última resposta** copia só o texto da última resposta da IA — bom para colar num handoff.
 
 **Reprocessar arquivos guardados…** (no popup, em qualquer aba) abre uma página onde você escolhe ou arrasta respostas brutas (`cdc-raw/…json`) ou JSONs do CDC (`.cdc.json`) já guardados e gera deles os outros formatos — sem buscar a conversa de novo, mesmo que ela não exista mais no claude.ai. Os arquivos caem em `Downloads/cdc-reprocessado/<data-hora>/`.
 
-A resposta bruta é salva antes de qualquer outro formato: se o claude.ai mudar o formato e a exportação falhar, ela já está em `Downloads/cdc-raw/` — é o que serve para consertar.
+A resposta bruta é salva antes de qualquer outro formato: se o claude.ai mudar o formato e a exportação falhar, ela já está em `cdc-raw/`, na subpasta da exportação — é o que serve para consertar.
 
 ## Lunoda
 Aplicação do autor para guardar textos em entradas e blocos. O `.json` exportado se importa direto nela; o `.md` é para leitura e para um importador futuro.

@@ -4,6 +4,9 @@
 > **Cresce**: entradas novas no topo. Registra só o que foi de fato concluído/entregue.
 
 ## [Não lançado]
+### Adicionado
+- «Pasta em Downloads» no popup: o «Exportar» grava numa subpasta com modelo, padrão `- Histórico - {projeto} (CDC)` (`{projeto}` = título sem o número do fim), com a bruta em `cdc-raw/` dentro; vazio = direto em `Downloads` (DEC-022).
+- Ícone próprio da extensão: folha com balão sobre fundo verde-petróleo, em 16, 32, 48 e 128 px (DEC-022).
 
 ## [0.3.0] — 2026-12-01
 Ver o que a IA escreveu: o Markdown simples aponta os arquivos de cada resposta, e o `(arquivos).md` traz a versão final deles. A página «Reprocessar» aceita o arquivo arrastado em qualquer lugar.

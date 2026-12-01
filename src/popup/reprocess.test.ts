@@ -11,6 +11,7 @@ const all = {
   includeThinking: true,
   includeFiles: true,
   includeDrafts: false,
+  folderTemplate: '',
   formats: { lunoda: true, simpleMd: true, cdcJson: true, raw: true, writtenFiles: false },
 };
 const ctx = () => ({ newId: syntheticIds(), now: SYNTHETIC_NOW });

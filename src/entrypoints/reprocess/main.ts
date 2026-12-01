@@ -42,6 +42,7 @@ function readBoxes(): ExportSettings {
       writtenFiles: boxes.writtenFiles.checked,
     },
     includeDrafts: boxes.drafts.checked,
+    folderTemplate: settings.folderTemplate,
   };
 }
 

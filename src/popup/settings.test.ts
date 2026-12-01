@@ -8,6 +8,7 @@ describe('parseSettings', () => {
       includeFiles: true,
       formats: { lunoda: false, simpleMd: true, cdcJson: false, raw: true, writtenFiles: false },
       includeDrafts: false,
+      folderTemplate: '- Histórico - {projeto} (CDC)',
     });
   });
 
@@ -17,6 +18,7 @@ describe('parseSettings', () => {
       includeFiles: false,
       formats: { lunoda: false, simpleMd: true, cdcJson: true, raw: false, writtenFiles: true },
       includeDrafts: true,
+      folderTemplate: '',
     };
     expect(parseSettings(saved)).toEqual(saved);
   });
@@ -57,6 +59,15 @@ describe('parseSettings', () => {
     expect(needsNormalization({ ...none, lunoda: true })).toBe(true);
     expect(needsNormalization({ ...none, cdcJson: true })).toBe(true);
     expect(needsNormalization({ ...none, writtenFiles: true })).toBe(true);
+  });
+
+  it('preferencia salva antes da subpasta existir ganha o modelo padrao (DEC-022)', () => {
+    expect(parseSettings({ includeDrafts: true }).folderTemplate).toBe(
+      '- Histórico - {projeto} (CDC)',
+    );
+    expect(parseSettings({ folderTemplate: 42 }).folderTemplate).toBe(
+      '- Histórico - {projeto} (CDC)',
+    );
   });
 
   it('o padrao nao pode ser alterado por engano', () => {
