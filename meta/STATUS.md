@@ -9,7 +9,7 @@
 **0.3.0** — 2026-12-01 — F2 quase inteira: arquivos escritos pela IA (DEC-019) e o arraste na página inteira do «Reprocessar», além de copiar, bruta como formato e reprocessar. Commit `ac2be53`, tag `v0.3.0`; release publicada pelo dono em 2026-12-01 (conferida pela API: «Latest», `.zip` de 13.216 bytes). Anterior: 0.2.0 (2026-11-27).
 
 ## ✅ Funcionando
-- Sessão de agente (Cowork remoto) exporta (DEC-025, «Não lançado»): o «mapsmith 13» saiu pelo código novo — bruta de 705 eventos e `(simples).md` de 7 turnos —, gerados pelo chat (bruta baixada no Chrome do dono, simples pelo «Reprocessar» numa cópia do código) e postos em `Downloads/- Histórico - mapsmith (CDC)/`. A busca no popup ainda não foi exercida no navegador.
+- Sessão de agente (Cowork remoto) exporta (DEC-025, «Não lançado»): roteiro do dono no navegador em 2026-12-03, itens 1 a 3 ok [relatado pelo dono]; a bruta do mapsmith 13 exportada pelo popup tem os 705 eventos, `sequence_num` 1..705 sem repetição [medido no histórico do projeto].
 - Popup enxuto com engrenagem e página «Configurações e reprocessar» (DEC-023, «Não lançado»): conferido pelo dono em 2026-12-03 [relatado pelo dono].
 - Estrutura do repositório (KCM v1.170.0, desde 2026-12-01, commit `b409e12` — DEC-014, DEC-016, DEC-020) com os `meta/` preenchidos para este projeto. Método C (DEC-016): o chat grava, o dono versiona pelo bloco.
 - Base de código: WXT + TypeScript + Vitest, `npm run check` verde.
@@ -33,10 +33,9 @@
 - Nada confirmado.
 
 ## 📋 Backlog (curto prazo)
-- [ ] **Roteiro do dono no navegador** (DEC-025): recarregar a extensão; abrir a outra sessão de agente da conta («Reclamação para Anthropic») e exportar: saem o `(simples).md` e a bruta `cdc-raw/…json`; abrir uma conversa de chat comum e exportar: sai como antes. Do dono: apagar `CDC/261203-mapsmith13.har` e `CDC/.tmp-chat/`.
 - [ ] **Do dono:** mover `Downloads/- Histórico - mapsmith (CDC)/` (15 conversas, conferidas inteiras) para o histórico do projeto do mapsmith; apagar `CDC/.tmp-chat/` (arquivo temporário do chat).
-- [ ] Depois do roteiro: release 0.4.0 (fecha a F2: subpasta, ícone, popup novo) e decidir a próxima frente (F3 outras IAs?).
+- [ ] **Release 0.4.0** (fecha a F2: subpasta, ícone, popup novo, sessões de agente) — a cortar quando o dono pedir.
 - [ ] **Do dono, quando quiser:** apagar as 12 pastas `<área>/_descarte-cdc-261201/` (721 arquivos, 103,2 MB, lista em `_LISTA.txt` dentro de cada uma) e `CDC/-para-excluir/` (DEC-021). Compressão do NTFS nas brutas: adiada (análise, opção 4).
 
 ## 💬 Última conversa
-**2026-12-03** — Conversa de chat 3 (continuação): sessões de agente passam a exportar (DEC-025); o mapsmith 13 está no histórico. Próximo: o roteiro no navegador e a release 0.4.0.
+**2026-12-03** — Conversa de chat 3 (continuação): sessões de agente exportam pelo popup (DEC-025, roteiro ok); o mapsmith 13 está no histórico do projeto. Próximo: release 0.4.0.
