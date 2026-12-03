@@ -4,13 +4,16 @@
 > **Cresce**: entradas novas no topo. Registra só o que foi de fato concluído/entregue.
 
 ## [Não lançado]
+### Adicionado
+- Sessões de agente (Cowork remoto) exportam: a busca acha a sessão pelo título da aba e grava a bruta como embrulho dos eventos; o simples mostra pedidos, respostas, perguntas ao dono com as respostas, arquivos entregues e escritos. «Copiar» e «Reprocessar» também as leem (DEC-025).
+
 ### Modificado
 - Popup enxuto: engrenagem no alto (abre «Configurações e reprocessar»), «Exportar» grande, resumo das escolhas numa linha e os «Copiar» menores; as caixas e o modelo da subpasta passam para a página da engrenagem, e o botão «Reprocessar» sai do popup (DEC-023).
 - Kit de contexto (KCM) atualizado de v1.170.0 para v1.172.0 (DEC-024). Nada muda na extensão.
 
 ### Corrigido
 - Conta com mais de uma organização de chat: a busca tenta cada uma quando a conversa dá 404, em vez de desistir na primeira (DEC-023).
-- Erro 404 no popup: diz que a conversa provavelmente é uma sessão de agente (Cowork remoto), que o CDC ainda não lê, em vez de «apagada ou de outra conta» (DEC-023, emenda).
+- Erro 404 no popup: diz que o CDC não achou nem a conversa nem uma sessão de agente com o título da aba, e pede recarregar (DEC-023, DEC-025).
 
 ### Adicionado
 - «Pasta em Downloads» no popup: o «Exportar» grava numa subpasta com modelo, padrão `- Histórico - {projeto} (CDC)` (`{projeto}` = título sem o número do fim), com a bruta em `cdc-raw/` dentro; vazio = direto em `Downloads` (DEC-022).

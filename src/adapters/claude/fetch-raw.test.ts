@@ -136,6 +136,77 @@ describe('fetchClaudeConversationRaw', () => {
     expect(spy).toHaveBeenCalledTimes(2);
   });
 
+  it('404 em tudo e aba de sessao de agente: acha pelo titulo e junta os eventos (DEC-025)', async () => {
+    vi.stubGlobal('document', { title: 'Sessao X - Claude' });
+    const calls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: string, init?: RequestInit) => {
+        calls.push(input);
+        expect(init?.credentials).toBe('include');
+        if (input === '/api/organizations') return orgsOk();
+        if (input.startsWith('/v1/')) {
+          expect((init?.headers as Record<string, string>)['anthropic-version']).toBe('2023-06-01');
+        }
+        if (input.startsWith('/v1/code/sessions?')) {
+          return reply(
+            200,
+            JSON.stringify({
+              data: [
+                { id: 'cse_outra', title: 'Outra' },
+                { id: 'cse_1', title: 'Sessao X' },
+              ],
+            }),
+          );
+        }
+        if (input.startsWith('/v1/code/sessions/cse_1?')) {
+          return reply(200, JSON.stringify({ response_shape: { id: 'cse_1', title: 'Sessao X' } }));
+        }
+        if (input === '/v1/code/sessions/cse_1/events?limit=200') {
+          return reply(
+            200,
+            JSON.stringify({
+              data: [{ sequence_num: '3' }, { sequence_num: '2' }],
+              next_cursor: 'c2',
+            }),
+          );
+        }
+        if (input === '/v1/code/sessions/cse_1/events?limit=200&cursor=c2') {
+          return reply(200, JSON.stringify({ data: [{ sequence_num: '1' }], next_cursor: null }));
+        }
+        return reply(404, 'not found');
+      }),
+    );
+    const result = await fetchClaudeConversationRaw(CONV);
+    expect(result).toMatchObject({
+      ok: true,
+      orgId: ORG,
+      endpoint: '/v1/code/sessions/cse_1/events',
+    });
+    const wrapped = JSON.parse(result.ok ? result.text : '{}');
+    expect(wrapped).toEqual({
+      format: 'claude-session-events',
+      version: 1,
+      uuid: CONV,
+      name: 'Sessao X',
+      session: { id: 'cse_1', title: 'Sessao X' },
+      events: [{ sequence_num: '1' }, { sequence_num: '2' }, { sequence_num: '3' }],
+    });
+  });
+
+  it('404 sem sessao de mesmo titulo continua erro de 404', async () => {
+    vi.stubGlobal('document', { title: 'Nada - Claude' });
+    stubFetch({
+      '/api/organizations': orgsOk,
+      '/v1/code/sessions': () =>
+        reply(200, JSON.stringify({ data: [{ id: 'cse_1', title: 'Outra' }] })),
+    });
+    expect(await fetchClaudeConversationRaw(CONV)).toEqual({
+      ok: false,
+      error: 'GET da conversa respondeu 404: nao mapeado no teste',
+    });
+  });
+
   it('excecao de rede vira resultado, nunca excecao', async () => {
     vi.stubGlobal(
       'fetch',

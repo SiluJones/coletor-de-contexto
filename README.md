@@ -60,6 +60,7 @@ Roda typecheck, ESLint, Prettier, testes (Vitest) e build. Os testes de fidelida
 
 - `CDC_LUNODA_ORACLE_DIR=<pasta>` — pares `.json` + `.md` exportados pelo próprio Lunoda; o exportador tem de reproduzi-los byte a byte.
 - `CDC_CLAUDE_CAPTURES_DIR=<pasta>` — respostas brutas do claude.ai; nenhuma pode virar turno vazio.
+- `CDC_CLAUDE_SESSIONS_DIR=<pasta>` — brutas de sessões de agente (Cowork remoto); cada uma tem de dar turnos com texto da IA.
 - `CDC_REPROCESS_PAIRS_DIR=<pasta>` — um histórico com `cdc-raw/` e os `(simples).md`; o reprocessado tem de ser igual ao guardado.
 
 Estrutura: `src/adapters/` lê cada plataforma e devolve o modelo canônico (`src/core/model.ts`); `src/exporters/` transforma o modelo em cada formato; `src/entrypoints/popup/` é a interface. Arquitetura, decisões e armadilhas em [`meta/CONTEXT.md`](meta/CONTEXT.md) e [`meta/DECISIONS.md`](meta/DECISIONS.md).

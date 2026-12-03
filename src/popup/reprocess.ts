@@ -4,6 +4,7 @@
  */
 
 import { ClaudeFormatError, normalizeClaudeConversation } from '../adapters/claude/normalize';
+import { isSessionRaw, normalizeClaudeSession } from '../adapters/claude/session';
 import type { Conversation } from '../core/model';
 import type { BuildContext } from '../exporters/lunoda-build';
 import { buildConversationDownloads, type DownloadFile } from './export';
@@ -55,6 +56,15 @@ export function parseSavedFile(text: string): ParsedSaved {
       return { ok: false, error: 'JSON do CDC sem a conversa.' };
     }
     return { ok: true, kind: 'cdc', conversation: c as unknown as Conversation };
+  }
+  if (isSessionRaw(parsed)) {
+    // Bruta de sessao de agente (DEC-025): o embrulho que o «Exportar» grava.
+    try {
+      return { ok: true, kind: 'raw', conversation: normalizeClaudeSession(parsed) };
+    } catch (err) {
+      const why = err instanceof ClaudeFormatError ? err.message : String(err);
+      return { ok: false, error: `Resposta bruta de sessão com formato que o CDC não lê: ${why}` };
+    }
   }
   if (Array.isArray(parsed.chat_messages)) {
     try {

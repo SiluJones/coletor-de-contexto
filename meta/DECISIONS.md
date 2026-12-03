@@ -504,3 +504,28 @@ O delta mediu 6 arquivos com mudança, 21 linhas: o CEREBRO encolhe (o detalhe d
 
 ### Consequências
 As Instruções mudaram (uma linha: «a pasta-pai (sem acesso a ela, peça)»): o merge fecha quando o dono colar o `INSTRUCOES-DO-PROJETO.md` no painel. Blocos de terminal que não são de git passam a abrir com `pushd`.
+
+---
+
+## DEC-025 — Sessões de agente (Cowork remoto): bruta em embrulho de eventos, lidas pelo normalizador do chat
+**Data:** 2026-12-03 · **Status:** aceita (pedido do dono: «façamos agora o negócio do agente»; a exportação de dados do claude.ai não serve, porque exporta tudo, não uma conversa)
+
+### Contexto
+O «mapsmith 13» é uma sessão `product:cowork-remote` (armadilha 20): abre em `claude.ai/chat/<uuid>`, mas não existe em `chat_conversations`. Medido no Chrome do dono (2026-12-03): `/v1/code/sessions?tags=cowork-remote` lista a sessão pelo título; `/v1/code/sessions/cse_…/events` (cabeçalhos `anthropic-version: 2023-06-01`, `anthropic-beta: ccr-byoc-2025-07-29`, `x-organization-uuid`) devolve os eventos em páginas (`limit` e `cursor`/`next_cursor`), mais novos primeiro: 705 eventos, `sequence_num` de 1 a 705, sem buraco. O uuid da página não aparece em nenhum campo da sessão: a página o deriva do id da sessão por uma regra não encontrada.
+
+### Decisão
+- A busca do popup, depois do 404 em todas as organizações, procura entre as sessões `cowork-remote` a de título igual ao da aba (`document.title` sem « - Claude»); mais de uma com o mesmo título é erro que pede renomear. Grava um **embrulho**: `{format: 'claude-session-events', version: 1, uuid, name, session, events}` — o objeto da sessão e os eventos como vieram, em ordem. Não é o texto byte a byte de uma resposta (são várias páginas juntadas); é a fonte sem perda da sessão.
+- `src/adapters/claude/session.ts` converte o embrulho no formato de `chat_messages` e chama o normalizador do chat (ramo, junção de respostas, escritas da DEC-019). Fora: eventos que não são mensagem, subagentes, lembretes do sistema (`shouldQuery: false`), ecos de comando (`isReplay`) e as imagens em base64 (o anexo vira referência pelo nome). `SendUserFile` vira entrega e arquivo gerado; `AskUserQuestion` entra como «Perguntas ao dono» na resposta da IA e a resposta do dono como «Respostas», num turno dele — como na tela.
+- «Exportar», «Copiar» e «Reprocessar» aceitam as duas brutas (`normalizeClaudeRaw`).
+
+### Alternativas consideradas
+- **Exportação de dados do claude.ai** — exporta a conta inteira; o dono quer uma conversa.
+- **Reconstruir do HAR** — o HAR da aba não trazia nenhuma mensagem da sessão (medido).
+- **Achar a sessão pelo uuid** — a regra que liga o uuid ao id da sessão não foi encontrada; o título é a chave disponível, com o erro explícito quando é ambíguo.
+- **Ler o DOM** — perde ferramentas, escritas e anexos.
+
+### Consequências
+- O pensamento da sessão vem vazio (só assinatura): o bloco «Pensamento» não aparece para sessões.
+- Sessão renomeada depois de aberta a aba, ou duas com o mesmo título, não exporta até a aba e o título baterem.
+- Teste com sessões reais fora do repositório: `CDC_CLAUDE_SESSIONS_DIR` (pasta com brutas de sessão).
+- Medido no mapsmith 13: `(simples).md` com 7 turnos (5 pedidos e 2 respostas a perguntas), 30,7 KB.

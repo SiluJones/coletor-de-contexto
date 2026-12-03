@@ -21,9 +21,6 @@ Hoje o Lunoda importa só `.json`. Os marcadores `<!-- CONTEUDO:INICIO/FIM -->` 
 ---
 
 ## 🤖 Ideias Ativas — Assistente
-### 2026-12-03 — Ler sessões de agente (Cowork remoto)
-Caso: «mapsmith 13» é uma sessão `product:cowork-remote`, guardada no serviço de sessões (`/v1/code/sessions/cse_…`), não em `chat_conversations` (armadilha 20). O HAR da aba (2026-12-03) não trouxe as mensagens dela, então o caminho de leitura ainda não é conhecido. Na conta, 2 sessões desse tipo ativas [medido]. Opções [proposto pelo assistente]: (1) **deixar de fora** — são poucas, e a exportação de dados do claude.ai (Configurações → Privacidade) as cobre, se cobrir; (2) **sonda** — descobrir o pedido que traz os eventos da sessão (o candidato é algo sob `/v1/code/sessions/cse_…`) e se ele tem o que a bruta tem; só vale se o dono usar sessões de agente com frequência. Recomendação: (1) até o dono dizer que usa esse modo com frequência.
-
 ### 2026-10-16 — Modo «continuar entrada»
 Exportar só os turnos novos de uma conversa já exportada e anexá-los à entrada existente do Lunoda, preservando os IDs dos blocos antigos. Combina com o uso real: projetos longos com conversas que continuam.
 
@@ -63,6 +60,7 @@ As respostas de trabalho do Claude têm centenas de `tool_use`/`tool_result` (at
 ---
 
 ## ✅ Concluídas
+- **Ler sessões de agente (Cowork remoto)** (2026-12-03; pedido do dono depois do 404 do mapsmith 13) — feito no mesmo dia (DEC-025): busca pelo título da aba, bruta em embrulho de eventos, normalizador do chat reaproveitado. Aberto: achar a regra uuid → sessão, para não depender do título.
 - **Ícone próprio da extensão** (pedido do dono, nota `261109-0952`) — feito em 2026-12-01 (DEC-022): proposta B, «conversa vira página», de quatro num canvas de design.
 - **Exportar já na pasta do histórico** (proposta do chat, 2026-12-01; a forma escolhida do «nome de arquivo configurável») — feito em 2026-12-01 (DEC-022): subpasta com modelo, padrão `- Histórico - {projeto} (CDC)`.
 - **Limpar e padronizar os históricos do CDC** (pedido do dono, 2026-12-01) — feito em 2026-12-01 (DEC-021, análise `meta/analises/261201-ANALISE-limpeza-dos-historicos.md`): bruta + `(simples).md` em todos os históricos; o resto movido para um descarte por área. Adiada: compressão do NTFS nas brutas.

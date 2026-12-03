@@ -3,7 +3,7 @@
  * Parte pura (sem navegador), para ser testada de ponta a ponta.
  */
 
-import { normalizeClaudeConversation } from '../adapters/claude/normalize';
+import { normalizeClaudeRaw } from '../adapters/claude/session';
 import { safeFileName } from '../core/filename';
 import type { Conversation, ExportOptions } from '../core/model';
 import { renderCdcJson } from '../exporters/cdc-json';
@@ -54,7 +54,7 @@ export function buildLunodaExport(
   ctx: BuildContext,
   timeZone?: string,
 ): ExportFiles {
-  const conversation = normalizeClaudeConversation(raw);
+  const conversation = normalizeClaudeRaw(raw);
   return {
     baseName: safeFileName(conversation.title),
     ...lunodaFiles(conversation, options, ctx, timeZone),
@@ -83,7 +83,7 @@ export function buildExportDownloads(
   ctx: BuildContext,
   timeZone?: string,
 ): ConversationDownloads {
-  return buildConversationDownloads(normalizeClaudeConversation(raw), settings, ctx, timeZone);
+  return buildConversationDownloads(normalizeClaudeRaw(raw), settings, ctx, timeZone);
 }
 
 /**

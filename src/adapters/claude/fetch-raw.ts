@@ -10,6 +10,13 @@
  * `GET /api/organizations/{org}/chat_conversations/{id}?tree=True&rendering_mode=messages&render_all_tools=true`.
  * O formato da resposta da conversa NAO e interpretado aqui: o texto volta como veio, para virar
  * captura e, depois, fixture.
+ *
+ * Sessao de agente (Cowork remoto, DEC-025): abre em `claude.ai/chat/<uuid>`, mas a conversa da 404
+ * em todas as organizacoes. Entao a busca procura, entre as sessoes `cowork-remote`, a de titulo igual
+ * ao da aba, e devolve um EMBRULHO — `{format: 'claude-session-events', version: 1, uuid, name,
+ * session, events}` — com o objeto da sessao e os eventos como vieram (`/v1/code/sessions/…/events`,
+ * todas as paginas, em ordem de `sequence_num`). Nao e o texto byte a byte de uma resposta: sao
+ * varias, juntadas.
  */
 
 /** Resultado da busca: sempre um objeto, nunca excecao (excecao na pagina chega mal ao popup). */
@@ -73,6 +80,75 @@ export async function fetchClaudeConversationRaw(conversationId: string): Promis
         };
       }
       lastNotFound = await head(convRes);
+    }
+    // 404 em todas: pode ser sessao de agente (DEC-025). Procura pelo titulo da aba.
+    const title =
+      typeof document === 'object' && typeof document.title === 'string'
+        ? document.title.replace(/\s+-\s+Claude$/, '').trim()
+        : '';
+    for (const orgId of title ? orgIds : []) {
+      const headers = {
+        'anthropic-version': '2023-06-01',
+        'anthropic-beta': 'ccr-byoc-2025-07-29',
+        'x-organization-uuid': orgId,
+      };
+      const get = (url: string) => fetch(url, { credentials: 'include', headers });
+      const listRes = await get('/v1/code/sessions?tags=cowork-remote&limit=100');
+      if (!listRes.ok) continue;
+      const listed: unknown = await listRes.json();
+      const data =
+        typeof listed === 'object' &&
+        listed !== null &&
+        Array.isArray((listed as { data?: unknown }).data)
+          ? ((listed as { data: unknown[] }).data as { id?: unknown; title?: unknown }[])
+          : [];
+      const matches = data.filter((s) => s && s.title === title && typeof s.id === 'string');
+      if (matches.length > 1) {
+        return {
+          ok: false,
+          error: `${matches.length} sessoes de agente com o titulo «${title}»: renomeie uma e tente de novo.`,
+        };
+      }
+      if (matches.length === 0) continue;
+      const sessionId = matches[0]!.id as string;
+      const sessionRes = await get(`/v1/code/sessions/${sessionId}?omit_bound_device=true`);
+      if (!sessionRes.ok) {
+        return {
+          ok: false,
+          error: `GET da sessao respondeu ${sessionRes.status}: ${await head(sessionRes)}`,
+        };
+      }
+      const sessionJson = (await sessionRes.json()) as { response_shape?: unknown };
+      const session = sessionJson.response_shape ?? sessionJson;
+      const endpoint = `/v1/code/sessions/${sessionId}/events`;
+      const events: { sequence_num?: unknown }[] = [];
+      let cursor = '';
+      for (let page = 0; page < 1000; page++) {
+        const res = await get(
+          `${endpoint}?limit=200${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`,
+        );
+        if (!res.ok) {
+          return {
+            ok: false,
+            error: `GET dos eventos da sessao respondeu ${res.status}: ${await head(res)}`,
+          };
+        }
+        const body = (await res.json()) as { data?: unknown; next_cursor?: unknown };
+        const batch = Array.isArray(body.data) ? (body.data as { sequence_num?: unknown }[]) : [];
+        events.push(...batch);
+        if (!batch.length || typeof body.next_cursor !== 'string' || !body.next_cursor) break;
+        cursor = body.next_cursor;
+      }
+      events.sort((a, b) => Number(a.sequence_num) - Number(b.sequence_num));
+      const text = JSON.stringify({
+        format: 'claude-session-events',
+        version: 1,
+        uuid: conversationId,
+        name: title,
+        session,
+        events,
+      });
+      return { ok: true, orgId, endpoint, text };
     }
     const where = orgIds.length > 1 ? ` nas ${orgIds.length} organizacoes de chat` : '';
     return { ok: false, error: `GET da conversa respondeu 404${where}: ${lastNotFound}` };

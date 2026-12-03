@@ -5,7 +5,7 @@
  * - `lastReply`: so o texto da ultima resposta da IA, como veio (markdown), para colar adiante.
  */
 
-import { normalizeClaudeConversation } from '../adapters/claude/normalize';
+import { normalizeClaudeRaw } from '../adapters/claude/session';
 import type { Conversation } from '../core/model';
 import { renderSimpleMarkdown } from '../exporters/simple-md';
 import type { ExportSettings } from './settings';
@@ -36,7 +36,7 @@ export function buildCopyText(
   settings: ExportSettings,
   ctx: { now: string; timeZone?: string },
 ): { text: string | null; turns: number } {
-  const conversation = normalizeClaudeConversation(raw);
+  const conversation = normalizeClaudeRaw(raw);
   const text =
     kind === 'conversation'
       ? renderSimpleMarkdown(conversation, settings, ctx)

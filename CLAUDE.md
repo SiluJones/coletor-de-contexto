@@ -15,6 +15,7 @@ Leia `meta/CEREBRO.md` → `meta/CONTEXT.md` → `meta/STATUS.md` antes de agir.
 - `src/adapters/claude/fetch-raw.ts` é injetado na aba do claude.ai: nada de import ou constante de fora dentro de `fetchClaudeConversationRaw` (armadilha 14 do CONTEXT).
 - Mudou `src/adapters/claude/`? Rode também as capturas reais (DEC-011): `CDC_CLAUDE_CAPTURES_DIR="<pasta cdc-raw de um histórico>" npx vitest run src/adapters/claude/normalize.test.ts` — respostas brutas do claude.ai fora do repo (as dos históricos `- Histórico - <projeto> (CDC)/cdc-raw/`, DEC-021); nenhuma pode virar turno vazio. A cobertura inteira (todas as brutas dos históricos numa pasta de atalhos) é do chat.
 - Mudou o reprocessar (`src/popup/reprocess.ts`)? Rode também a fidelidade num histórico real (DEC-017): `CDC_REPROCESS_PAIRS_DIR="<pasta - Histórico - … (CDC)>" npx vitest run src/popup/reprocess.test.ts` — o reprocessado tem de ser igual ao `(simples).md` guardado.
+- Mudou `src/adapters/claude/session.ts`? Rode também as sessões de agente reais (DEC-025): `CDC_CLAUDE_SESSIONS_DIR="<pasta com brutas de sessão>" npx vitest run src/adapters/claude/session.test.ts`.
 - Mudança só de doc (meta/) NÃO precisa de build; a rede é o `git diff`.
 - Adicione seus comandos de build/teste ao `allow` de `.claude/settings.json`.
 
