@@ -9,7 +9,8 @@
 - Kit de contexto (KCM) atualizado de v1.170.0 para v1.172.0 (DEC-024). Nada muda na extensão.
 
 ### Corrigido
-- Conta com mais de uma organização de chat: a busca tenta cada uma quando a conversa dá 404, em vez de desistir na primeira; o popup sugere recarregar a página da conversa quando o 404 persiste (DEC-023).
+- Conta com mais de uma organização de chat: a busca tenta cada uma quando a conversa dá 404, em vez de desistir na primeira (DEC-023).
+- Erro 404 no popup: diz que a conversa provavelmente é uma sessão de agente (Cowork remoto), que o CDC ainda não lê, em vez de «apagada ou de outra conta» (DEC-023, emenda).
 
 ### Adicionado
 - «Pasta em Downloads» no popup: o «Exportar» grava numa subpasta com modelo, padrão `- Histórico - {projeto} (CDC)` (`{projeto}` = título sem o número do fim), com a bruta em `cdc-raw/` dentro; vazio = direto em `Downloads` (DEC-022).

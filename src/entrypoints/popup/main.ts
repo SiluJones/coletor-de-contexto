@@ -57,10 +57,11 @@ async function fetchRaw(tabId: number, conversationId: string): Promise<string |
   const result = injection?.result;
   if (!result || !result.ok) {
     const error = result ? result.error : 'O script na página não devolveu resultado.';
-    // 404 da conversa: o claude.ai nao a acha com esta sessao (apagada, de outra conta, ou a aba
-    // ficou desatualizada). Recarregar a pagina da conversa e o primeiro passo.
+    // 404 da conversa: o endpoint de conversas nao a serve. Visto em 2026-12-03: sessao de agente
+    // (Cowork remoto) abre na pagina e da 404 aqui (armadilha 20 do CONTEXT); tambem pode ser aba
+    // desatualizada ou conversa apagada.
     const hint = /conversa respondeu 404/.test(error)
-      ? ' A conversa não foi encontrada: recarregue a página dela e tente de novo; se persistir, ela foi apagada ou é de outra conta.'
+      ? ' O CDC não achou esta conversa. Se ela abre normalmente no claude.ai, provavelmente é uma sessão de agente (Cowork remoto), que o CDC ainda não lê; senão, recarregue a página e tente de novo.'
       : '';
     say(error + hint, 'error');
     return null;

@@ -21,8 +21,8 @@ Hoje o Lunoda importa só `.json`. Os marcadores `<!-- CONTEUDO:INICIO/FIM -->` 
 ---
 
 ## 🤖 Ideias Ativas — Assistente
-### 2026-12-03 — Ler as conversas que o endpoint de sempre não serve
-Caso: «mapsmith 13» (ver STATUS, «Quebrado», e a armadilha 20). Dois caminhos, nesta ordem [proposto pelo assistente]: (1) **sonda** — o dono abre `chrome://inspect/#workers`, inspeciona o SharedWorker da aba e salva o tráfego (HAR) ao abrir a conversa; o chat mede qual método do `ConversationService` traz as mensagens, em que formato (JSON ou protobuf) e se contém o mesmo que a bruta; e conta quantas conversas da conta são desse tipo; (2) se o formato for estável e legível, um segundo adaptador de busca; se não, a reserva da DEC-002 — extrair do DOM só o texto, sabendo que perde ferramentas e ramos. Gatilho: antes da release 0.4.0, porque a mensagem do popup hoje diz «apagada ou de outra conta», o que neste caso é falso.
+### 2026-12-03 — Ler sessões de agente (Cowork remoto)
+Caso: «mapsmith 13» é uma sessão `product:cowork-remote`, guardada no serviço de sessões (`/v1/code/sessions/cse_…`), não em `chat_conversations` (armadilha 20). O HAR da aba (2026-12-03) não trouxe as mensagens dela, então o caminho de leitura ainda não é conhecido. Na conta, 2 sessões desse tipo ativas [medido]. Opções [proposto pelo assistente]: (1) **deixar de fora** — são poucas, e a exportação de dados do claude.ai (Configurações → Privacidade) as cobre, se cobrir; (2) **sonda** — descobrir o pedido que traz os eventos da sessão (o candidato é algo sob `/v1/code/sessions/cse_…`) e se ele tem o que a bruta tem; só vale se o dono usar sessões de agente com frequência. Recomendação: (1) até o dono dizer que usa esse modo com frequência.
 
 ### 2026-10-16 — Modo «continuar entrada»
 Exportar só os turnos novos de uma conversa já exportada e anexá-los à entrada existente do Lunoda, preservando os IDs dos blocos antigos. Combina com o uso real: projetos longos com conversas que continuam.

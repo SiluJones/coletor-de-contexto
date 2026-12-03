@@ -488,6 +488,8 @@ O «nome de arquivo configurável» da F2 nunca teve forma definida. O que dói 
 ### Consequências
 Mudar uma preferência pede abrir a engrenagem (uma aba nova). Se o 404 do mapsmith 13 era de outra organização, ele exporta agora; se persistir, a conversa não existe para esta sessão.
 
+**Emenda (2026-12-03):** a hipótese da organização estava errada para o mapsmith 13 — a conta tem uma organização de chat só, e o HAR da aba mostrou que ele é uma sessão de agente do Cowork remoto (`/v1/code/sessions/cse_…`, tag `product:cowork-remote`), que não existe em `chat_conversations` (armadilha 20). A busca em todas as organizações continua (custa um pedido a mais só no 404); a dica do popup passa a dizer que provavelmente é uma sessão de agente, em vez de «apagada ou de outra conta».
+
 ---
 
 ## DEC-024 — Template-update do KCM v1.170.0 → v1.172.0
