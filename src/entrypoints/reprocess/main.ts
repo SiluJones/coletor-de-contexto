@@ -1,6 +1,7 @@
-// Pagina «Reprocessar» (DEC-017): gera os formatos marcados a partir de arquivos guardados — resposta
-// bruta do Claude ou JSON do CDC —, sem buscar a conversa de novo. Abre numa aba pelo popup.
-// Formatos e opcoes sao os mesmos do popup (`cdc.exportSettings`); a caixa da bruta nao existe aqui.
+// Pagina «Configuracoes e reprocessar» (DEC-017, DEC-023), aberta pela engrenagem do popup:
+// - as preferencias do «Exportar» (`cdc.exportSettings`): formatos, opcoes e o modelo da subpasta;
+// - o «Reprocessar»: gera os formatos marcados a partir de arquivos guardados — resposta bruta do
+//   Claude ou JSON do CDC —, sem buscar a conversa de novo. A bruta e a subpasta nao valem aqui.
 import { browser } from 'wxt/browser';
 import { createIdGenerator } from '../../core/ids';
 import { reprocessFile, reprocessFolder } from '../../popup/reprocess';
@@ -13,6 +14,7 @@ const statusEl = $<HTMLParagraphElement>('status');
 const results = $<HTMLUListElement>('results');
 const boxes = {
   simpleMd: $<HTMLInputElement>('fmt-simple'),
+  raw: $<HTMLInputElement>('fmt-raw'),
   lunoda: $<HTMLInputElement>('fmt-lunoda'),
   cdcJson: $<HTMLInputElement>('fmt-cdc'),
   writtenFiles: $<HTMLInputElement>('fmt-writes'),
@@ -20,6 +22,7 @@ const boxes = {
   thinking: $<HTMLInputElement>('opt-thinking'),
   files: $<HTMLInputElement>('opt-files'),
 };
+const folderInput = $<HTMLInputElement>('opt-folder');
 
 let chosen: File[] = [];
 let settings: ExportSettings = parseSettings(undefined);
@@ -29,7 +32,7 @@ function say(text: string, kind: 'info' | 'ok' | 'error' = 'info'): void {
   statusEl.dataset.kind = kind;
 }
 
-/** Le as caixas desta pagina, mantendo a escolha da bruta que so o popup mostra. */
+/** Le as caixas e o modelo da subpasta desta pagina. */
 function readBoxes(): ExportSettings {
   return {
     includeThinking: boxes.thinking.checked,
@@ -38,11 +41,11 @@ function readBoxes(): ExportSettings {
       lunoda: boxes.lunoda.checked,
       simpleMd: boxes.simpleMd.checked,
       cdcJson: boxes.cdcJson.checked,
-      raw: settings.formats.raw,
+      raw: boxes.raw.checked,
       writtenFiles: boxes.writtenFiles.checked,
     },
     includeDrafts: boxes.drafts.checked,
-    folderTemplate: settings.folderTemplate,
+    folderTemplate: folderInput.value,
   };
 }
 
@@ -72,18 +75,20 @@ async function main(): Promise<void> {
   const stored = await browser.storage.local.get(SETTINGS_KEY);
   settings = parseSettings(stored[SETTINGS_KEY]);
   boxes.simpleMd.checked = settings.formats.simpleMd;
+  boxes.raw.checked = settings.formats.raw;
+  folderInput.value = settings.folderTemplate;
   boxes.lunoda.checked = settings.formats.lunoda;
   boxes.cdcJson.checked = settings.formats.cdcJson;
   boxes.writtenFiles.checked = settings.formats.writtenFiles;
   boxes.drafts.checked = settings.includeDrafts;
   boxes.thinking.checked = settings.includeThinking;
   boxes.files.checked = settings.includeFiles;
-  for (const box of Object.values(boxes)) {
-    box.addEventListener('change', () => {
-      settings = readBoxes();
-      void browser.storage.local.set({ [SETTINGS_KEY]: settings });
-    });
-  }
+  const save = () => {
+    settings = readBoxes();
+    void browser.storage.local.set({ [SETTINGS_KEY]: settings });
+  };
+  for (const box of Object.values(boxes)) box.addEventListener('change', save);
+  folderInput.addEventListener('input', save);
 
   fileInput.addEventListener('change', () => choose(fileInput.files));
   // A pagina INTEIRA recebe o arraste (pedido do dono, 2026-11-27), nao so a caixa pontilhada.

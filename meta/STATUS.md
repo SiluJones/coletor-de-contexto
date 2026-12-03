@@ -24,16 +24,18 @@
 - Formatos e opções da F2 (wo0005, DEC-012): os 4 arquivos saem, as caixas ficam lembradas, e o Lunoda importou o `.json` com pensamento e o devolveu igual (só título e `updatedAt` mudam) — conferido em 2026-10-17.
 
 ## 🔧 Em Progresso
-- **F2:** todas as levas entregues. A última — subpasta da exportação com modelo e ícone próprio (DEC-022, «Não lançado») — espera o roteiro do dono no navegador.
+- **F2:** todas as levas entregues; subpasta e ícone (DEC-022) conferidos pelo dono em 2026-12-01 (roteiro 1 a 4 ok). Popup enxuto com a engrenagem e o 404 em outras organizações (DEC-023, «Não lançado») esperam o roteiro.
 - **Alarme do método C (DEC-016):** erros que chegaram a um commit: 0 · WOs seguidas paradas por conteúdo: 0. Incidente externo, fora da conta: o commit `d956c98` (2026-11-27 18:41) foi feito neste repositório por outra sessão do Claude Code (`session_011ThgauW9c7g7b1vQB4YLA5`) com a mensagem de outro projeto («compra da A1 na eFacini…»); o conteúdo são as 6 mudanças do chat, íntegras (conferido). Já empurrado; histórico não reescrito. **Causa** (aviso do KCM `261128-kcm-corrige-leu-02`, que corrige o `261128-kcm-leu-02`) [relatado pelo KCM]: o bloco de git da Camada Zero rodou num terminal que estava na pasta do CDC, o `cd` dele não chegou e o resto commitou aqui com a identidade do dono; nada ficou sem commit em lugar nenhum. O remédio do kit é o `git -C "<pasta>"` em cada linha (v1.170.0, adotado pela DEC-020).
 
 ## ❌ Quebrado / Com Problema
 - Nada.
 
 ## 📋 Backlog (curto prazo)
-- [ ] **Roteiro do dono no navegador** (DEC-022, spec `specs/261201-f2-subpasta-e-icone.md`): recarregar a extensão em `chrome://extensions` e conferir os 4 itens do último critério da spec.
-- [ ] Depois do roteiro: release 0.4.0 (fecha a F2) e decidir a próxima frente (F3 outras IAs?).
+- [ ] **Colar o `INSTRUCOES-DO-PROJETO.md` no painel do Projeto** (merge do KCM v1.172.0, DEC-024) — espera o dono. Depois: aviso de lido 04 ao KCM com o commit do merge; carta 03 e pacote para `notas-arquivadas/`.
+- [ ] **Roteiro do dono no navegador** (DEC-023): recarregar a extensão; o popup mostra a engrenagem, o «Exportar» grande, o resumo e os «Copiar» menores; a engrenagem abre «Configurações» com as caixas e o modelo marcados como antes; exportar de novo o «mapsmith 13» — se der 404 de novo, a conversa não existe para esta sessão.
+- [ ] **Do dono:** mover `Downloads/- Histórico - mapsmith (CDC)/` (15 conversas, conferidas inteiras) para o histórico do projeto do mapsmith; apagar `CDC/.tmp-chat/` (arquivo temporário do chat).
+- [ ] Depois do roteiro: release 0.4.0 (fecha a F2: subpasta, ícone, popup novo) e decidir a próxima frente (F3 outras IAs?).
 - [ ] **Do dono, quando quiser:** apagar as 12 pastas `<área>/_descarte-cdc-261201/` (721 arquivos, 103,2 MB, lista em `_LISTA.txt` dentro de cada uma) e `CDC/-para-excluir/` (DEC-021). Compressão do NTFS nas brutas: adiada (análise, opção 4).
 
 ## 💬 Última conversa
-**2026-12-01** — Conversa de chat 3: merge do KCM v1.170.0 (DEC-020), release 0.3.0, limpeza dos históricos (DEC-021), subpasta da exportação e ícone (DEC-022, falta o roteiro do dono). Próximo: o roteiro, a release 0.4.0 e a próxima frente.
+**2026-12-03** — Conversa de chat 3 (continuação): o lote do mapsmith parou no 13 com 404 (as outras 15 conferidas inteiras); popup enxuto e 404 tentando as outras organizações (DEC-023); merge do KCM v1.172.0 (DEC-024). Próximo: o painel, o roteiro e a release 0.4.0.

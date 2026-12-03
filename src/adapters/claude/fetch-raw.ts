@@ -35,38 +35,47 @@ export async function fetchClaudeConversationRaw(conversationId: string): Promis
     if (!Array.isArray(orgs)) {
       return { ok: false, error: 'Formato de /api/organizations mudou: esperava uma lista.' };
     }
-    // A organizacao de chat e a que tem a capacidade "chat"; o id vem em `uuid` (ou `id`, por garantia).
-    const chatOrg = orgs.find(
-      (o: unknown) =>
-        typeof o === 'object' &&
-        o !== null &&
-        Array.isArray((o as { capabilities?: unknown }).capabilities) &&
-        (o as { capabilities: unknown[] }).capabilities.includes('chat'),
-    ) as { uuid?: unknown; id?: unknown } | undefined;
-    const orgId =
-      typeof chatOrg?.uuid === 'string'
-        ? chatOrg.uuid
-        : typeof chatOrg?.id === 'string'
-          ? chatOrg.id
-          : null;
-    if (!orgId) {
+    // As organizacoes de chat sao as que tem a capacidade "chat"; o id vem em `uuid` (ou `id`, por
+    // garantia). Conta com mais de uma (pessoal + Team, por exemplo) e real: a conversa so existe numa.
+    const orgIds = orgs
+      .filter(
+        (o: unknown) =>
+          typeof o === 'object' &&
+          o !== null &&
+          Array.isArray((o as { capabilities?: unknown }).capabilities) &&
+          (o as { capabilities: unknown[] }).capabilities.includes('chat'),
+      )
+      .map((o) => {
+        const { uuid, id } = o as { uuid?: unknown; id?: unknown };
+        return typeof uuid === 'string' ? uuid : typeof id === 'string' ? id : null;
+      })
+      .filter((id): id is string => id !== null);
+    if (orgIds.length === 0) {
       const keys = orgs[0] && typeof orgs[0] === 'object' ? Object.keys(orgs[0]).join(', ') : '-';
       return {
         ok: false,
         error: `Nenhuma organizacao com capacidade "chat" e id legivel (${orgs.length} organizacoes; chaves da primeira: ${keys}).`,
       };
     }
-    const endpoint =
-      `/api/organizations/${orgId}/chat_conversations/${conversationId}` +
-      '?tree=True&rendering_mode=messages&render_all_tools=true';
-    const convRes = await fetch(endpoint, { credentials: 'include' });
-    if (!convRes.ok) {
-      return {
-        ok: false,
-        error: `GET da conversa respondeu ${convRes.status}: ${await head(convRes)}`,
-      };
+    // Tenta cada organizacao de chat, na ordem da lista; so 404 passa para a seguinte (a conversa e
+    // de outra organizacao). Qualquer outro erro para ali: repetir nao o resolveria.
+    let lastNotFound = '';
+    for (const orgId of orgIds) {
+      const endpoint =
+        `/api/organizations/${orgId}/chat_conversations/${conversationId}` +
+        '?tree=True&rendering_mode=messages&render_all_tools=true';
+      const convRes = await fetch(endpoint, { credentials: 'include' });
+      if (convRes.ok) return { ok: true, orgId, endpoint, text: await convRes.text() };
+      if (convRes.status !== 404) {
+        return {
+          ok: false,
+          error: `GET da conversa respondeu ${convRes.status}: ${await head(convRes)}`,
+        };
+      }
+      lastNotFound = await head(convRes);
     }
-    return { ok: true, orgId, endpoint, text: await convRes.text() };
+    const where = orgIds.length > 1 ? ` nas ${orgIds.length} organizacoes de chat` : '';
+    return { ok: false, error: `GET da conversa respondeu 404${where}: ${lastNotFound}` };
   } catch (err) {
     return { ok: false, error: `Falha de rede ou de script: ${String(err)}` };
   }

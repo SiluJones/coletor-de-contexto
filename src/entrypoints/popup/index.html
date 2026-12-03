@@ -6,41 +6,41 @@
     <title>Coletor de Contexto</title>
     <style>
       body {
-        width: 320px;
+        width: 300px;
         margin: 0;
-        padding: 12px 14px;
+        padding: 12px 14px 14px;
         font:
           13px/1.4 system-ui,
           sans-serif;
       }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
       h1 {
         font-size: 14px;
-        margin: 0 0 8px;
+        margin: 0;
       }
-      fieldset {
-        border: 1px solid #d0d7de;
+      #settings {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid transparent;
         border-radius: 6px;
+        background: none;
+        color: #57606a;
+        cursor: pointer;
+      }
+      #settings:hover {
+        border-color: #d0d7de;
+        color: #1f2328;
+      }
+      #status {
         margin: 8px 0 0;
-        padding: 4px 10px 8px;
-      }
-      legend {
-        font-size: 11px;
-        color: #57606a;
-      }
-      label {
-        display: block;
-        margin-top: 3px;
-      }
-      #opt-folder {
-        box-sizing: border-box;
-        width: 100%;
-        margin-top: 3px;
-        font: inherit;
-      }
-      .hint {
-        margin: 3px 0 0;
-        font-size: 11px;
-        color: #57606a;
       }
       #status[data-kind='ok'] {
         color: #1a7f37;
@@ -48,61 +48,81 @@
       #status[data-kind='error'] {
         color: #cf222e;
       }
-      button {
+      #summary {
+        margin: 6px 0 0;
+        font-size: 11px;
+        color: #57606a;
+      }
+      #export {
         width: 100%;
-        padding: 6px;
-        margin-top: 8px;
+        min-height: 46px;
+        margin-top: 12px;
+        border: none;
+        border-radius: 8px;
+        background: #0e7c6b;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
         cursor: pointer;
+      }
+      #export:hover {
+        background: #095c50;
+      }
+      #export:disabled {
+        opacity: 0.6;
+        cursor: default;
       }
       .row {
         display: flex;
         gap: 6px;
+        margin-top: 18px;
       }
       .row button {
-        margin-top: 6px;
-      }
-      button.secondary {
+        flex: 1;
+        padding: 4px 6px;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        background: #f6f8fa;
         font-size: 11px;
-        opacity: 0.8;
+        cursor: pointer;
       }
     </style>
   </head>
   <body>
-    <h1>Coletor de Contexto</h1>
+    <header>
+      <h1>Coletor de Contexto</h1>
+      <button
+        id="settings"
+        type="button"
+        title="Configurações e reprocessar"
+        aria-label="Configurações e reprocessar"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M19.4 10.3 L21.9 10.7 L21.9 13.3 L19.4 13.7 L18.4 16.1 L19.9 18.1 L18.1 19.9 L16.1 18.4 L13.7 19.4 L13.3 21.9 L10.7 21.9 L10.3 19.4 L7.9 18.4 L5.9 19.9 L4.1 18.1 L5.6 16.1 L4.6 13.7 L2.1 13.3 L2.1 10.7 L4.6 10.3 L5.6 7.9 L4.1 5.9 L5.9 4.1 L7.9 5.6 L10.3 4.6 L10.7 2.1 L13.3 2.1 L13.7 4.6 L16.1 5.6 L18.1 4.1 L19.9 5.9 L18.4 7.9 Z"
+          />
+          <circle cx="12" cy="12" r="3.2" />
+        </svg>
+      </button>
+    </header>
     <p id="status">Verificando a aba…</p>
     <div id="controls" hidden>
-      <fieldset>
-        <legend>Formatos</legend>
-        <label><input type="checkbox" id="fmt-simple" /> Markdown simples (.md, para ler)</label>
-        <label><input type="checkbox" id="fmt-raw" /> Resposta bruta (.json, sem perda)</label>
-        <label><input type="checkbox" id="fmt-lunoda" /> Lunoda (.json + .md)</label>
-        <label><input type="checkbox" id="fmt-cdc" /> JSON do CDC (.cdc.json)</label>
-        <label
-          ><input type="checkbox" id="fmt-writes" /> Arquivos escritos pela IA (arquivos).md</label
-        >
-      </fieldset>
-      <fieldset>
-        <legend>Incluir</legend>
-        <label><input type="checkbox" id="opt-thinking" /> Pensamento (resumos)</label>
-        <label><input type="checkbox" id="opt-files" /> Lista de arquivos</label>
-        <label><input type="checkbox" id="opt-drafts" /> Rascunhos inteiros (em «arquivos»)</label>
-      </fieldset>
-      <fieldset>
-        <legend>Pasta em Downloads</legend>
-        <label for="opt-folder">Modelo da subpasta</label>
-        <input type="text" id="opt-folder" spellcheck="false" autocomplete="off" />
-        <p class="hint">
-          {projeto} = título sem o número do fim · {título} = título inteiro · vazio = direto em
-          Downloads
-        </p>
-      </fieldset>
       <button id="export" type="button">Exportar</button>
+      <p id="summary"></p>
       <div class="row">
         <button id="copy-conversation" type="button">Copiar conversa</button>
         <button id="copy-last" type="button">Copiar última resposta</button>
       </div>
     </div>
-    <button id="reprocess" type="button" class="secondary">Reprocessar arquivos guardados…</button>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>

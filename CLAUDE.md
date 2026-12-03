@@ -5,7 +5,7 @@
 > O comportamento detalhado do assistente está em `meta/CEREBRO.md`.
 
 ## Ritual de início
-Leia `meta/CEREBRO.md` → o doc de contexto do projeto (ex.: `meta/CONTEXT.md`) → `meta/STATUS.md` antes de agir. Confirme em uma frase o que entendeu.
+Leia `meta/CEREBRO.md` → `meta/CONTEXT.md` → `meta/STATUS.md` antes de agir. Confirme em uma frase o que entendeu.
 
 ## Build / validação
 - Validação completa: `npm run check` (typecheck + lint + Prettier + testes + build) — rode antes de commitar mudança de código; tem de sair com 0 erros.
@@ -23,7 +23,7 @@ Leia `meta/CEREBRO.md` → o doc de contexto do projeto (ex.: `meta/CONTEXT.md`)
 - **Terminal do dono:** ele abre o Claude Code pelo **PowerShell** (no CMD o Code não funciona direito, causa não investigada) [relatado pelo dono, 2026-11-25]. Comando que você entrega para ELE rodar sai **simples, um por linha, rodando igual no CMD e no PowerShell** (`git -C "<pasta>" add -A`, `git -C "<pasta>" commit -m`, `git -C "<pasta>" push`; `npm.cmd` se precisar), TODOS num bloco só e sem linha de comentário dentro (DEC-018, DEC-020); o que você roda sozinho segue o seu shell.
 - Nos meta/, na WO de **edições**, o Code atualiza o STATUS (rolante: só o agora) e **acrescenta** em DECISIONS (só cresce); curadoria que reescreve vem do chat (arquivo inteiro OU WO).
 - Ao aplicar uma WO de `meta/workorders/`: ache cada âncora exatamente; se não achar, PARE e reporte. Não mexa fora das edições nomeadas. `git diff` antes do commit.
-- WO de **conferência** (método C, «**Forma:** conferencia»): o chat já gravou tudo, STATUS e DECISIONS inclusive — você confere, gera o build, commita, empurra e relata, sem escrever em doc. A primeira linha dela diz por que ela se paga.
+- WO de **conferência** (método C, «**Forma:** conferencia»): o chat já gravou tudo, STATUS e DECISIONS inclusive — você confere, gera o build (se houver), commita, empurra e relata, sem escrever em doc. A primeira linha dela diz por que ela se paga.
 - **Ao fechar a tarefa, RELATE o trabalho** — o que fez, achados e desvios do que a tarefa pedia, arquivos tocados, resultado do build/validação e o commit. **Não** copie o bloco de fecho do `meta/CEREBRO.md`: aquele é da raia de planejamento, e trocar relatório por formulário perde o que só você viu.
 
 ## Quando eu pedir medição

@@ -2,8 +2,9 @@
 // - «Exportar»: baixa os formatos marcados — Markdown simples, resposta bruta, Lunoda, JSON do CDC
 //   (DEC-011, DEC-012, DEC-015); a bruta sai primeiro, como veio da API;
 // - «Copiar conversa» / «Copiar última resposta»: poe o texto na area de transferencia (DEC-013);
-// - «Reprocessar arquivos guardados…»: abre a pagina `reprocess.html` numa aba (DEC-017).
-// Formatos, opcoes e o modelo da subpasta em Downloads (DEC-022) ficam lembrados em chrome.storage.local.
+// - a engrenagem abre a pagina `reprocess.html`, «Configuracoes e reprocessar» (DEC-017, DEC-023).
+// Formatos, opcoes e o modelo da subpasta (DEC-022) se escolhem nessa pagina e ficam em
+// chrome.storage.local; o popup so os le e mostra o resumo (DEC-023).
 import { browser } from 'wxt/browser';
 import { fetchClaudeConversationRaw } from '../../adapters/claude/fetch-raw';
 import { ClaudeFormatError } from '../../adapters/claude/normalize';
@@ -14,6 +15,7 @@ import { buildExportDownloads } from '../../popup/export';
 import { exportFolder, inFolder } from '../../popup/folder';
 import { rawDownloadFile, summarizeRaw } from '../../popup/raw-dump';
 import {
+  describeSettings,
   needsNormalization,
   parseSettings,
   SETTINGS_KEY,
@@ -27,51 +29,14 @@ const exportButton = $<HTMLButtonElement>('export');
 const copyConversationButton = $<HTMLButtonElement>('copy-conversation');
 const copyLastButton = $<HTMLButtonElement>('copy-last');
 const actionButtons = [exportButton, copyConversationButton, copyLastButton];
-const boxes = {
-  lunoda: $<HTMLInputElement>('fmt-lunoda'),
-  simpleMd: $<HTMLInputElement>('fmt-simple'),
-  cdcJson: $<HTMLInputElement>('fmt-cdc'),
-  raw: $<HTMLInputElement>('fmt-raw'),
-  writtenFiles: $<HTMLInputElement>('fmt-writes'),
-  drafts: $<HTMLInputElement>('opt-drafts'),
-  thinking: $<HTMLInputElement>('opt-thinking'),
-  files: $<HTMLInputElement>('opt-files'),
-};
-const folderInput = $<HTMLInputElement>('opt-folder');
+const summaryEl = $<HTMLParagraphElement>('summary');
+
+/** Preferencias lidas ao abrir o popup (a pagina de configuracoes as muda; o popup fecha ao abri-la). */
+let settings: ExportSettings = parseSettings(undefined);
 
 function say(text: string, kind: 'info' | 'ok' | 'error' = 'info'): void {
   statusEl.textContent = text;
   statusEl.dataset.kind = kind;
-}
-
-/** Le as caixas marcadas. */
-function readBoxes(): ExportSettings {
-  return {
-    includeThinking: boxes.thinking.checked,
-    includeFiles: boxes.files.checked,
-    formats: {
-      lunoda: boxes.lunoda.checked,
-      simpleMd: boxes.simpleMd.checked,
-      cdcJson: boxes.cdcJson.checked,
-      raw: boxes.raw.checked,
-      writtenFiles: boxes.writtenFiles.checked,
-    },
-    includeDrafts: boxes.drafts.checked,
-    folderTemplate: folderInput.value,
-  };
-}
-
-/** Marca as caixas conforme as preferencias. */
-function writeBoxes(s: ExportSettings): void {
-  boxes.thinking.checked = s.includeThinking;
-  boxes.files.checked = s.includeFiles;
-  boxes.lunoda.checked = s.formats.lunoda;
-  boxes.simpleMd.checked = s.formats.simpleMd;
-  boxes.cdcJson.checked = s.formats.cdcJson;
-  boxes.raw.checked = s.formats.raw;
-  boxes.writtenFiles.checked = s.formats.writtenFiles;
-  boxes.drafts.checked = s.includeDrafts;
-  folderInput.value = s.folderTemplate;
 }
 
 /** Baixa um texto como arquivo (caminho relativo a Downloads). */
@@ -91,7 +56,13 @@ async function fetchRaw(tabId: number, conversationId: string): Promise<string |
   });
   const result = injection?.result;
   if (!result || !result.ok) {
-    say(result ? result.error : 'O script na página não devolveu resultado.', 'error');
+    const error = result ? result.error : 'O script na página não devolveu resultado.';
+    // 404 da conversa: o claude.ai nao a acha com esta sessao (apagada, de outra conta, ou a aba
+    // ficou desatualizada). Recarregar a pagina da conversa e o primeiro passo.
+    const hint = /conversa respondeu 404/.test(error)
+      ? ' A conversa não foi encontrada: recarregue a página dela e tente de novo; se persistir, ela foi apagada ou é de outra conta.'
+      : '';
+    say(error + hint, 'error');
     return null;
   }
   return result.text;
@@ -99,7 +70,7 @@ async function fetchRaw(tabId: number, conversationId: string): Promise<string |
 
 // O «Reprocessar» funciona em qualquer aba: nao depende de conversa aberta. O endereco sai da origem
 // do proprio popup (chrome-extension://<id>/), sem depender dos tipos gerados pelo WXT.
-$<HTMLButtonElement>('reprocess').addEventListener('click', () => {
+$<HTMLButtonElement>('settings').addEventListener('click', () => {
   void browser.tabs.create({ url: new URL('/reprocess.html', location.origin).href });
   window.close();
 });
@@ -113,13 +84,10 @@ async function main(): Promise<void> {
   }
   const tabId = tab.id;
 
-  // Preferencias: lidas uma vez, salvas a cada mudanca de caixa.
+  // Preferencias: so leitura aqui; mudam na pagina de configuracoes (DEC-023).
   const stored = await browser.storage.local.get(SETTINGS_KEY);
-  writeBoxes(parseSettings(stored[SETTINGS_KEY]));
-  const save = () => void browser.storage.local.set({ [SETTINGS_KEY]: readBoxes() });
-  for (const box of Object.values(boxes)) box.addEventListener('change', save);
-  // O popup fecha sem disparar `change` no campo de texto: salva a cada tecla.
-  folderInput.addEventListener('input', save);
+  settings = parseSettings(stored[SETTINGS_KEY]);
+  summaryEl.textContent = describeSettings(settings);
 
   say(`Conversa ${conversationId.slice(0, 8)}… encontrada.`);
   controls.hidden = false;
@@ -149,9 +117,8 @@ async function main(): Promise<void> {
   exportButton.addEventListener(
     'click',
     run(async () => {
-      const settings = readBoxes();
       if (!Object.values(settings.formats).some(Boolean)) {
-        return say('Marque ao menos um formato.', 'error');
+        return say('Nenhum formato marcado: escolha na engrenagem (Configurações).', 'error');
       }
       const text = await fetchRaw(tabId, conversationId);
       if (text === null) return;
@@ -190,7 +157,7 @@ async function main(): Promise<void> {
       if (text === null) return;
       const summary = summarizeRaw(text);
       if (!summary.ok) return say(summary.error, 'error');
-      const out = buildCopyText(JSON.parse(text), kind, readBoxes(), {
+      const out = buildCopyText(JSON.parse(text), kind, settings, {
         now: new Date().toISOString(),
       });
       if (out.text === null) return say('A conversa ainda não tem resposta da IA.', 'error');

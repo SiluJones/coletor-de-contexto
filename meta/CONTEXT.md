@@ -34,7 +34,7 @@ coletor-de-contexto/
 ├── specs/                       # uma spec por feature (AAMMDD-nome.md)
 ├── logs/                        # um arquivo por dia (AAAA-MM-DD.md)
 └── src/                         # F1 (scaffold: wo0001)
-    ├── entrypoints/             # popup, content script, background (convenção WXT) · `reprocess/` (página «Reprocessar», DEC-017)
+    ├── entrypoints/             # popup, content script, background (convenção WXT) · `reprocess/` (página «Configurações e reprocessar», aberta pela engrenagem do popup — DEC-017, DEC-023)
     ├── adapters/claude/         # url.ts (reconhece a conversa) · fetch-raw.ts (busca bruta, injetada na aba) · normalize.ts (resposta → Conversation)
     ├── popup/                   # partes puras do popup: export.ts (resposta → arquivos dos formatos marcados) · copy.ts (texto do «Copiar») · settings.ts (preferências) · folder.ts (subpasta em Downloads, DEC-022) · raw-dump.ts (formato «Resposta bruta») · reprocess.ts (reconhece o arquivo guardado e gera os formatos)
     ├── core/                    # model.ts (modelo canônico), ids.ts, dates.ts; testes *.test.ts ao lado
@@ -57,7 +57,7 @@ página aberta ──► adapter da plataforma ──► Conversation (modelo ca
 ```
 
 1. **Detecção:** o popup identifica a plataforma pela URL da aba (`claude.ai/chat/<uuid>`, `chatgpt.com/c/<id>`, `gemini.google.com/app/<id>`).
-2. **Aquisição (adapter):** roda no contexto da página, com os cookies da sessão do usuário: o popup injeta `fetchClaudeConversationRaw` na aba com `chrome.scripting.executeScript` (permissão `activeTab`, sem host_permission permanente — DEC-010). No Claude, chama `GET /api/organizations` (acha a org com capacidade `chat`) e depois `GET /api/organizations/{org}/chat_conversations/{uuid}?tree=True&rendering_mode=messages&render_all_tools=true`. O formato da resposta foi medido em capturas reais (seção «Formato da resposta do Claude», abaixo). Sem `rendering_mode=messages` a resposta só tem texto achatado e perde partes — **não remova o parâmetro**. Endpoints não oficiais (ver Armadilhas).
+2. **Aquisição (adapter):** roda no contexto da página, com os cookies da sessão do usuário: o popup injeta `fetchClaudeConversationRaw` na aba com `chrome.scripting.executeScript` (permissão `activeTab`, sem host_permission permanente — DEC-010). No Claude, chama `GET /api/organizations` (as orgs com capacidade `chat`; com mais de uma, tenta cada uma até a conversa não dar 404 — DEC-023) e depois `GET /api/organizations/{org}/chat_conversations/{uuid}?tree=True&rendering_mode=messages&render_all_tools=true`. O formato da resposta foi medido em capturas reais (seção «Formato da resposta do Claude», abaixo). Sem `rendering_mode=messages` a resposta só tem texto achatado e perde partes — **não remova o parâmetro**. Endpoints não oficiais (ver Armadilhas).
 3. **Ramo atual:** a conversa é uma árvore (edições e regenerações criam ramos). O adapter segue o caminho da raiz até a folha atual (`current_leaf_message_uuid`) e descarta os outros ramos no MVP.
 4. **Normalização:** tudo vira o modelo canônico abaixo — o único contrato entre adapters e exporters.
 5. **Exportação:** o exporter decide o que entra conforme as opções (pensamento sim/não, arquivos sim/não) e gera o arquivo. O modelo **sempre** guarda tudo; filtrar é papel do exporter (DEC-005).
@@ -166,6 +166,7 @@ interface FileWrite { path: string; kind: 'create' | 'edit'; text?: string; oldT
 16. **`vitest -u` (ou `--update`) ANTES dos caminhos** — no Vitest 5 a flag engole o caminho seguinte como valor: `-u A B` roda só o B, `--update A` roda a suíte inteira e regrava toda fixture divergente (medido em 2026-10-16) → flag sempre no FIM (`npx vitest run A B --update`) e conferir os hashes das fixtures logo depois.
 17. **Mudar a pasta do projeto e esperar que a extensão continue igual** — extensão descompactada ganha o ID pelo caminho da pasta: outro caminho = outra extensão, com `chrome.storage.local` vazio (as caixas do popup voltam ao padrão) → remover a antiga em `chrome://extensions` e carregar `.output\chrome-mv3` do caminho novo.
 18. **Supor que toda resposta da IA tem texto** — a IA às vezes trabalha só com ferramentas e para, e o dono manda «Continuar»: 155 turnos assim em 21 de 50 conversas reais (2026-11-26). A resposta vem só com pensamento e ferramentas, e o `(simples).md` mostra só o pensamento, fiel à bruta → o teste das capturas reais aceita resposta sem texto quando há pensamento ou arquivo, e reprova a conversa sem NENHUM texto da IA (o sintoma da armadilha 15).
+19. **Supor que a conta tem uma organização só** — `/api/organizations` pode listar mais de uma com «chat» (pessoal + Team), e a conversa existe só numa: usar a primeira dá 404 `chat_conversation_not_found` (visto no lote do mapsmith, 2026-12-01; causa não confirmada) → tentar cada organização de chat, e só o 404 passa para a seguinte (DEC-023).
 
 ## 📁 Arquivos Críticos (não mexer sem contexto)
 - `meta/CEREBRO.md` — comportamento do assistente; mudança aqui muda como todo turno trabalha.

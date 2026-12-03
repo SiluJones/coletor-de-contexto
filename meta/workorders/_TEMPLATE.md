@@ -15,7 +15,7 @@
 
 > **Tipo:** WO de CODIGO · WO de DOC (registro) · mista.
 > **Config sugerida:** modelo e esforco para quem for aplicar.
-> **Pre-requisito:** versao/commit em que esta WO foi escrita, e o estado esperado (testes verdes, arvore limpa).
+> **Pre-requisito:** versao/commit em que esta WO foi escrita, e o estado de partida esperado (testes verdes; o `git status --short` de partida: no metodo C, os arquivos que o chat gravou; na forma «edicoes», arvore limpa).
 > **Base:** a decisao, a analise ou a conversa que originou.
 > **Depende de:** WOs que precisam estar aplicadas antes — ou apague a linha.
 > **Arquivos que o chat gravou no disco e esta WO versiona:** um por linha, com o `sha1sum` que o chat mediu
@@ -346,4 +346,4 @@ git push
 6. Para devolver o fim de linha, nunca o checkout do git (o classificador de permissao costuma nega-lo): converta por script e confira o `sha1sum` contra `git show :<arquivo>`.
 ```
 
-*Gerado pelo Kit de Contexto Universal v1.170.0 — 2026-11-28 — esta linha e do KIT: nao funda, substitua pela do pacote mais recente.*
+*Gerado pelo Kit de Contexto Universal v1.172.0 — 2026-12-01 — esta linha e do KIT: nao funda, substitua pela do pacote mais recente.*

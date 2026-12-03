@@ -466,3 +466,39 @@ O «nome de arquivo configurável» da F2 nunca teve forma definida. O que dói 
 - Quem já usava a extensão passa a exportar na subpasta no primeiro uso depois da atualização (preferência sem o campo ganha o padrão); apagar o modelo devolve o comportamento antigo.
 - O «Reprocessar» continua em `Downloads/cdc-reprocessado/`; o «Copiar» não muda.
 - Os arquivos gravados pelo chat chegam ao disco com metadados de procedência (C2PA) embutidos pela plataforma; a imagem é a mesma.
+
+---
+
+## DEC-023 — Popup só com a ação; configurações na página da engrenagem; 404 tenta as outras organizações
+**Data:** 2026-12-03 · **Status:** aceita (pedido do dono, nota `261201-1218`; o erro da nota `261201-1217` e o print `Captura de tela 2026-12-01 121633.png`)
+
+### Contexto
+- Com a «Pasta em Downloads» (DEC-022), o popup ficou longo e o «Exportar» desceu para o fim. O dono pediu uma engrenagem que leve à página do «Reprocessar» («lá já tem as configurações»), tirar o botão «Reprocessar», e um «Exportar» maior e mais fácil de achar, com os «Copiar» menores e mais afastados.
+- Em 2026-12-01 a exportação em lote do mapsmith parou em «mapsmith 13» com `GET da conversa respondeu 404 … chat_conversation_not_found`. Medido: as outras 15 conversas saíram inteiras (fidelidade do reprocessar e normalizador, 56 testes verdes; ramo da raiz à folha completo, nenhuma mensagem `truncated`); a 13 não foi salva. Causa **não confirmada**: o 404 vem do claude.ai, e o CDC usava só a PRIMEIRA organização com «chat» — uma conversa de outra organização da mesma conta daria exatamente esse erro; também daria uma conversa apagada ou uma aba desatualizada.
+
+### Decisão
+- Popup: título, engrenagem (abre `reprocess.html`), estado, «Exportar» grande (46 px, verde do ícone), uma linha com o resumo das escolhas (`describeSettings`) e os dois «Copiar» menores, 18 px abaixo. O popup só LÊ as preferências.
+- `reprocess.html` vira «Configurações e reprocessar»: todas as caixas (a da bruta inclusive), o modelo da subpasta, e o «Reprocessar» numa seção abaixo.
+- `fetchClaudeConversationRaw` tenta cada organização com «chat»; só o 404 passa para a seguinte; outro erro para ali. 404 em todas → erro que diz quantas; o popup acrescenta a dica de recarregar a página da conversa.
+
+### Alternativas consideradas
+- **Recolher as configurações num `<details>` no popup** — continua empurrando o botão quando aberto, e o dono pediu a página.
+- **Pedir a organização ao dono** — ele não sabe o id; a lista da conta já diz quais têm chat.
+
+### Consequências
+Mudar uma preferência pede abrir a engrenagem (uma aba nova). Se o 404 do mapsmith 13 era de outra organização, ele exporta agora; se persistir, a conversa não existe para esta sessão.
+
+---
+
+## DEC-024 — Template-update do KCM v1.170.0 → v1.172.0
+**Data:** 2026-12-03 · **Status:** aceita (carta 03 do KCM e pacote `261201-kcm-update-dev-v1.172.0/`; merge pelo `_DELTA.md`)
+
+### Contexto
+O delta mediu 6 arquivos com mudança, 21 linhas: o CEREBRO encolhe (o detalhe de duas regras longas de higiene vai para a seção nova do GUIA, «Higiene — o detalhe das regras longas»), o método C completo na skill `/wrap`, no molde de WO e no `CLAUDE.md`, e o bloco de terminal que não é de git abre com `pushd "<pasta>"` no Windows.
+
+### Decisão
+- Os 15 trechos do delta entraram por troca exata, cada âncora com 1 ocorrência; 0 perguntas ao dono. `GUIA-DO-KIT.md`, as três skills e o molde de WO ficaram iguais aos do pacote (comparados byte a byte); CEREBRO = pacote + «Técnicas» + o item «Neste projeto» de «Ambiente»; `CLAUDE.md` e Instruções = pacote + o que já era deste projeto. Revogadas: 0 a varrer. Seis carimbos em v1.172.0.
+- O texto que saiu do CEREBRO para o GUIA não volta pelo transplante.
+
+### Consequências
+As Instruções mudaram (uma linha: «a pasta-pai (sem acesso a ela, peça)»): o merge fecha quando o dono colar o `INSTRUCOES-DO-PROJETO.md` no painel. Blocos de terminal que não são de git passam a abrir com `pushd`.

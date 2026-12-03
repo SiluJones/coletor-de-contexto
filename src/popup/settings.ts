@@ -82,3 +82,22 @@ export function parseSettings(raw: unknown): ExportSettings {
 export function needsNormalization(formats: ExportFormats): boolean {
   return formats.lunoda || formats.simpleMd || formats.cdcJson || formats.writtenFiles;
 }
+
+/**
+ * Resumo de uma linha do que o «Exportar» vai fazer, para o popup (as escolhas moram na pagina de
+ * configuracoes — DEC-023). Ex.: `simples + bruta → - Histórico - {projeto} (CDC)`.
+ */
+export function describeSettings(s: ExportSettings): string {
+  const names: [boolean, string][] = [
+    [s.formats.simpleMd, 'simples'],
+    [s.formats.raw, 'bruta'],
+    [s.formats.lunoda, 'Lunoda'],
+    [s.formats.cdcJson, 'JSON do CDC'],
+    [s.formats.writtenFiles, 'arquivos'],
+  ];
+  const on = names.filter(([marked]) => marked).map(([, name]) => name);
+  const formats = on.length ? on.join(' + ') : 'nenhum formato';
+  const thinking = s.includeThinking ? ' · com pensamento' : '';
+  const folder = s.folderTemplate.trim() || 'direto em Downloads';
+  return `${formats}${thinking} → ${folder}`;
+}

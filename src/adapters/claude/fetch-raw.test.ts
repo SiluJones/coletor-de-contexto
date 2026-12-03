@@ -93,6 +93,49 @@ describe('fetchClaudeConversationRaw', () => {
     expect(result).toEqual({ ok: false, error: 'GET da conversa respondeu 404: not found' });
   });
 
+  it('conta com duas organizacoes de chat: 404 na primeira tenta a segunda', async () => {
+    const OTHER = '11111111-2222-4333-8444-555555555555';
+    const twoOrgs = () =>
+      reply(
+        200,
+        JSON.stringify([
+          { uuid: OTHER, capabilities: ['chat'] },
+          { uuid: ORG, capabilities: ['chat', 'claude_pro'] },
+        ]),
+      );
+    stubFetch({
+      '/api/organizations': twoOrgs,
+      [`/api/organizations/${OTHER}/chat_conversations/${CONV}`]: () => reply(404, 'not found'),
+      [`/api/organizations/${ORG}/chat_conversations/${CONV}`]: () => reply(200, '{}'),
+    });
+    expect(await fetchClaudeConversationRaw(CONV)).toMatchObject({ ok: true, orgId: ORG });
+
+    stubFetch({ '/api/organizations': twoOrgs });
+    expect(await fetchClaudeConversationRaw(CONV)).toEqual({
+      ok: false,
+      error: 'GET da conversa respondeu 404 nas 2 organizacoes de chat: nao mapeado no teste',
+    });
+  });
+
+  it('erro que nao e 404 na conversa para ali, sem tentar outra organizacao', async () => {
+    const spy = stubFetch({
+      '/api/organizations': () =>
+        reply(
+          200,
+          JSON.stringify([
+            { uuid: ORG, capabilities: ['chat'] },
+            { uuid: 'outra', capabilities: ['chat'] },
+          ]),
+        ),
+      [`/api/organizations/${ORG}/chat_conversations/${CONV}`]: () => reply(429, 'devagar'),
+    });
+    expect(await fetchClaudeConversationRaw(CONV)).toEqual({
+      ok: false,
+      error: 'GET da conversa respondeu 429: devagar',
+    });
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+
   it('excecao de rede vira resultado, nunca excecao', async () => {
     vi.stubGlobal(
       'fetch',

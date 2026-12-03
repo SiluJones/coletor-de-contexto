@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reprocessar — Coletor de Contexto</title>
+    <title>Configurações — Coletor de Contexto</title>
     <style>
       body {
         max-width: 720px;
@@ -15,6 +15,22 @@
       }
       h1 {
         font-size: 18px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 28px 0 0;
+      }
+      #opt-folder {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 420px;
+        margin-top: 4px;
+        font: inherit;
+      }
+      .hint {
+        margin: 4px 0 0;
+        font-size: 12px;
+        color: #57606a;
       }
       fieldset {
         border: 1px solid #d0d7de;
@@ -65,20 +81,20 @@
     </style>
   </head>
   <body>
-    <h1>Reprocessar arquivos guardados</h1>
-    <p>
-      Escolha respostas brutas (<code>cdc-raw/…json</code>) ou JSONs do CDC
-      (<code>.cdc.json</code>). Os arquivos gerados caem em
-      <code>Downloads/cdc-reprocessado/&lt;data-hora&gt;/</code>.
-    </p>
+    <h1>Configurações</h1>
+    <p>Valem para o «Exportar» do popup e para o «Reprocessar», abaixo. Ficam salvas ao marcar.</p>
     <fieldset>
       <legend>Formatos</legend>
       <label><input type="checkbox" id="fmt-simple" /> Markdown simples (.md, para ler)</label>
+      <label
+        ><input type="checkbox" id="fmt-raw" /> Resposta bruta (.json, sem perda) — só no
+        «Exportar»</label
+      >
       <label><input type="checkbox" id="fmt-lunoda" /> Lunoda (.json + .md)</label>
       <label><input type="checkbox" id="fmt-cdc" /> JSON do CDC (.cdc.json)</label>
       <label
-        ><input type="checkbox" id="fmt-writes" /> Arquivos escritos pela IA (arquivos).md — só da
-        resposta bruta</label
+        ><input type="checkbox" id="fmt-writes" /> Arquivos escritos pela IA (arquivos).md — no
+        «Reprocessar», só da resposta bruta</label
       >
     </fieldset>
     <fieldset>
@@ -87,6 +103,21 @@
       <label><input type="checkbox" id="opt-files" /> Lista de arquivos</label>
       <label><input type="checkbox" id="opt-drafts" /> Rascunhos inteiros (em «arquivos»)</label>
     </fieldset>
+    <fieldset>
+      <legend>Pasta em Downloads (só no «Exportar»)</legend>
+      <label for="opt-folder">Modelo da subpasta</label>
+      <input type="text" id="opt-folder" spellcheck="false" autocomplete="off" />
+      <p class="hint">
+        {projeto} = título sem o número do fim · {título} = título inteiro · vazio = direto em
+        Downloads
+      </p>
+    </fieldset>
+    <h2>Reprocessar arquivos guardados</h2>
+    <p>
+      Escolha respostas brutas (<code>cdc-raw/…json</code>) ou JSONs do CDC
+      (<code>.cdc.json</code>). Os arquivos gerados caem em
+      <code>Downloads/cdc-reprocessado/&lt;data-hora&gt;/</code>.
+    </p>
     <div id="drop">
       <input type="file" id="files" accept=".json,application/json" multiple />
       <p>ou arraste os arquivos para qualquer lugar desta página</p>

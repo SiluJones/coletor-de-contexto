@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DEFAULT_SETTINGS, needsNormalization, parseSettings } from './settings';
+import { DEFAULT_SETTINGS, describeSettings, needsNormalization, parseSettings } from './settings';
 
 describe('parseSettings', () => {
   it('sem nada salvo -> padrao do primeiro uso (simples + bruta, sem pensamento, com arquivos)', () => {
@@ -73,5 +73,29 @@ describe('parseSettings', () => {
   it('o padrao nao pode ser alterado por engano', () => {
     expect(Object.isFrozen(DEFAULT_SETTINGS)).toBe(true);
     expect(Object.isFrozen(DEFAULT_SETTINGS.formats)).toBe(true);
+  });
+});
+
+describe('describeSettings', () => {
+  it('padrao: os formatos marcados e a subpasta', () => {
+    expect(describeSettings(DEFAULT_SETTINGS)).toBe(
+      'simples + bruta → - Histórico - {projeto} (CDC)',
+    );
+  });
+
+  it('pensamento ligado, modelo vazio e nenhum formato', () => {
+    const none = {
+      lunoda: false,
+      simpleMd: false,
+      cdcJson: false,
+      raw: false,
+      writtenFiles: false,
+    };
+    expect(
+      describeSettings({ ...DEFAULT_SETTINGS, includeThinking: true, folderTemplate: ' ' }),
+    ).toBe('simples + bruta · com pensamento → direto em Downloads');
+    expect(describeSettings({ ...DEFAULT_SETTINGS, formats: none })).toBe(
+      'nenhum formato → - Histórico - {projeto} (CDC)',
+    );
   });
 });
