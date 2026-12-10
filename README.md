@@ -2,7 +2,7 @@
 
 Extensão do Chrome que exporta a conversa aberta no claude.ai para arquivos de texto: `.json` importável no [Lunoda](#lunoda), `.md` no mesmo layout, um Markdown simples para ler e um JSON com a conversa inteira. Tudo local, sob demanda, com a sessão já logada no navegador — sem servidor, sem varredura em segundo plano.
 
-> **Versão 0.3.0.** Só o Claude por enquanto; ChatGPT e Gemini estão no [roteiro](meta/ROADMAP.md).
+> **Versão 0.4.0.** Só o Claude por enquanto; ChatGPT e Gemini estão no [roteiro](meta/ROADMAP.md).
 
 ## O que sai
 
@@ -70,7 +70,7 @@ Estrutura: `src/adapters/` lê cada plataforma e devolve o modelo canônico (`sr
 - `specs/` — uma spec por feature. `logs/` — um arquivo por dia.
 - `CLAUDE.md` + `.claude/` — arranque do Claude Code. `INSTRUCOES-DO-PROJETO.md` — Instruções do Projeto no claude.ai.
 
-Estrutura de contexto gerada pelo Kit de Contexto Universal v1.170.0.
+Estrutura de contexto gerada pelo Kit de Contexto Universal v1.172.0.
 
 ## Licença
 [MIT](LICENSE).

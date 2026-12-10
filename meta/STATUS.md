@@ -6,11 +6,11 @@
 ---
 
 ## Versão Atual
-**0.3.0** — 2026-12-01 — F2 quase inteira: arquivos escritos pela IA (DEC-019) e o arraste na página inteira do «Reprocessar», além de copiar, bruta como formato e reprocessar. Commit `ac2be53`, tag `v0.3.0`; release publicada pelo dono em 2026-12-01 (conferida pela API: «Latest», `.zip` de 13.216 bytes). Anterior: 0.2.0 (2026-11-27).
+**0.4.0** — 2026-12-03 — F2 completa: exportar direto para a subpasta do histórico, ícone próprio, popup enxuto com a engrenagem e sessões de agente (DEC-022, DEC-023, DEC-025), todos conferidos pelo dono. Tag `v0.4.0`; release a publicar pelo dono na página do GitHub. Anterior: 0.3.0 (2026-12-01, tag `v0.3.0`, release no mesmo dia).
 
 ## ✅ Funcionando
-- Sessão de agente (Cowork remoto) exporta (DEC-025, «Não lançado»): roteiro do dono no navegador em 2026-12-03, itens 1 a 3 ok [relatado pelo dono]; a bruta do mapsmith 13 exportada pelo popup tem os 705 eventos, `sequence_num` 1..705 sem repetição [medido no histórico do projeto].
-- Popup enxuto com engrenagem e página «Configurações e reprocessar» (DEC-023, «Não lançado»): conferido pelo dono em 2026-12-03 [relatado pelo dono].
+- Sessão de agente (Cowork remoto) exporta (DEC-025, 0.4.0): roteiro do dono no navegador em 2026-12-03, itens 1 a 3 ok [relatado pelo dono]; a bruta do mapsmith 13 exportada pelo popup tem os 705 eventos, `sequence_num` 1..705 sem repetição [medido no histórico do projeto].
+- Popup enxuto com engrenagem e página «Configurações e reprocessar» (DEC-023, 0.4.0): conferido pelo dono em 2026-12-03 [relatado pelo dono].
 - Estrutura do repositório (KCM v1.170.0, desde 2026-12-01, commit `b409e12` — DEC-014, DEC-016, DEC-020) com os `meta/` preenchidos para este projeto. Método C (DEC-016): o chat grava, o dono versiona pelo bloco.
 - Base de código: WXT + TypeScript + Vitest, `npm run check` verde.
 - Exportadores Lunoda JSON e MD: reproduzem os pares do Lunoda byte a byte no oráculo privado (6 pares em `CDC/oraculo-lunoda/`, um deles com blocos «Pensamento», DEC-009).
@@ -26,7 +26,7 @@
 - Formatos e opções da F2 (wo0005, DEC-012): os 4 arquivos saem, as caixas ficam lembradas, e o Lunoda importou o `.json` com pensamento e o devolveu igual (só título e `updatedAt` mudam) — conferido em 2026-10-17.
 
 ## 🔧 Em Progresso
-- **F2:** todas as levas entregues; subpasta e ícone (DEC-022) conferidos pelo dono em 2026-12-01 (roteiro 1 a 4 ok). Popup enxuto com a engrenagem e o 404 em outras organizações (DEC-023, «Não lançado») esperam o roteiro.
+- **F2:** concluída na 0.4.0 (todas as levas entregues e conferidas pelo dono). Próxima fase no ROADMAP: F3 (outras IAs) ou F4 (lote e continuidade) — a decidir.
 - **Alarme do método C (DEC-016):** erros que chegaram a um commit: 0 · WOs seguidas paradas por conteúdo: 0. Incidente externo, fora da conta: o commit `d956c98` (2026-11-27 18:41) foi feito neste repositório por outra sessão do Claude Code (`session_011ThgauW9c7g7b1vQB4YLA5`) com a mensagem de outro projeto («compra da A1 na eFacini…»); o conteúdo são as 6 mudanças do chat, íntegras (conferido). Já empurrado; histórico não reescrito. **Causa** (aviso do KCM `261128-kcm-corrige-leu-02`, que corrige o `261128-kcm-leu-02`) [relatado pelo KCM]: o bloco de git da Camada Zero rodou num terminal que estava na pasta do CDC, o `cd` dele não chegou e o resto commitou aqui com a identidade do dono; nada ficou sem commit em lugar nenhum. O remédio do kit é o `git -C "<pasta>"` em cada linha (v1.170.0, adotado pela DEC-020).
 
 ## ❌ Quebrado / Com Problema
@@ -34,8 +34,9 @@
 
 ## 📋 Backlog (curto prazo)
 - [ ] **Do dono:** mover `Downloads/- Histórico - mapsmith (CDC)/` (15 conversas, conferidas inteiras) para o histórico do projeto do mapsmith; apagar `CDC/.tmp-chat/` (arquivo temporário do chat).
-- [ ] **Release 0.4.0** (fecha a F2: subpasta, ícone, popup novo, sessões de agente) — a cortar quando o dono pedir.
+- [ ] **Release v0.4.0 no GitHub** — do dono, pela página (a API recusa: «Técnicas específicas» do CEREBRO): tag `v0.4.0`, `.zip` e notas em `CDC/261203-release-v0.4.0-notas.md`. Depois, o chat confere.
+- [ ] Próxima frente: a decidir (F3 outras IAs, F4 lote, ou achar a regra uuid → sessão de agente).
 - [ ] **Do dono, quando quiser:** apagar as 12 pastas `<área>/_descarte-cdc-261201/` (721 arquivos, 103,2 MB, lista em `_LISTA.txt` dentro de cada uma) e `CDC/-para-excluir/` (DEC-021). Compressão do NTFS nas brutas: adiada (análise, opção 4).
 
 ## 💬 Última conversa
-**2026-12-03** — Conversa de chat 3 (continuação): sessões de agente exportam pelo popup (DEC-025, roteiro ok); o mapsmith 13 está no histórico do projeto. Próximo: release 0.4.0.
+**2026-12-03** — Conversa de chat 3 (continuação): versão 0.4.0 cortada (F2 completa). Próximo: o dono publica a release; depois, a próxima fase.

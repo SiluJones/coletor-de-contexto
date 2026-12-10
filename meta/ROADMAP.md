@@ -23,7 +23,7 @@
 - [x] Popup: detectar conversa, botão exportar, mensagens de erro claras (wo0004).
 - [x] Conferência do dono: «CDC 1» exportada e importada no Lunoda (2026-10-17).
 
-## 🟡 F2 — Fidelidade e opções *(em curso)*
+## 🟢 F2 — Fidelidade e opções *(concluída na 0.4.0, 2026-12-03)*
 **Objetivo:** controlar o que entra no arquivo.
 **Critério de conclusão:** critérios de aceite de `specs/261017-f2-opcoes-e-formatos.md` verdes e as levas abaixo entregues.
 - [x] Opções de pensamento e arquivos (DEC-005), lembradas entre usos (wo0005, DEC-012).
