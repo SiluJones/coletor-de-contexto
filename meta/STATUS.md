@@ -6,7 +6,7 @@
 ---
 
 ## Versão Atual
-**0.4.0** — 2026-12-03 — F2 completa: exportar direto para a subpasta do histórico, ícone próprio, popup enxuto com a engrenagem e sessões de agente (DEC-022, DEC-023, DEC-025), todos conferidos pelo dono. Tag `v0.4.0`; release a publicar pelo dono na página do GitHub. Anterior: 0.3.0 (2026-12-01, tag `v0.3.0`, release no mesmo dia).
+**0.4.0** — 2026-12-03 — F2 completa: exportar direto para a subpasta do histórico, ícone próprio, popup enxuto com a engrenagem e sessões de agente (DEC-022, DEC-023, DEC-025), todos conferidos pelo dono. Commit `9f6f1e4`, tag `v0.4.0`; release publicada pelo dono em 2026-12-10 (conferida pela API: «Latest», `.zip` de 26.495 bytes). Anterior: 0.3.0 (2026-12-01).
 
 ## ✅ Funcionando
 - Sessão de agente (Cowork remoto) exporta (DEC-025, 0.4.0): roteiro do dono no navegador em 2026-12-03, itens 1 a 3 ok [relatado pelo dono]; a bruta do mapsmith 13 exportada pelo popup tem os 705 eventos, `sequence_num` 1..705 sem repetição [medido no histórico do projeto].
@@ -19,7 +19,7 @@
 - Licença MIT (`LICENSE`).
 - Resposta bruta como formato do «Exportar» (wo0011, DEC-015): conferida pelo dono no navegador em 2026-11-27, itens 1 a 5 ok.
 - «Reprocessar arquivos guardados» (DEC-017, commit `a51da8a`): conferido pelo dono no navegador em 2026-11-27, itens 1 a 5 ok; os arquivos do teste (Hey Mother 3) conferidos pelo chat contra o histórico — `(simples).md` igual fora a data, `.cdc.json` com a conversa idêntica, Lunoda com os 20 blocos iguais.
-- Releases no GitHub: v0.1.0 (2026-11-26), v0.2.0 (2026-11-28) e **v0.3.0 (2026-12-01, «Latest»)**, cada uma com o seu `.zip`, publicadas pelo dono pela página.
+- Releases no GitHub: v0.1.0, v0.2.0, v0.3.0 e **v0.4.0 (2026-12-10, «Latest»)**, cada uma com o seu `.zip`, publicadas pelo dono pela página.
 - Página «Reprocessar» recebe o arraste em qualquer lugar (commit `d956c98`, 0.3.0): testada pelo dono em 2026-11-28.
 - Botão «Exportar» da F1: o dono exportou «CDC 1» e o Lunoda importou; a reexportação do Lunoda é igual (só título e `updatedAt` mudam). Exportações reais nos históricos dos projetos (DEC-021).
 - Arquivos escritos pela IA (DEC-019, commit `3ac6d13`, 0.3.0): índice no `(simples).md` e `<título> (arquivos).md` no popup e no «Reprocessar»; conferido pelo dono no navegador em 2026-12-01, roteiro itens 1 a 5 ok [relatado pelo dono].
@@ -34,9 +34,8 @@
 
 ## 📋 Backlog (curto prazo)
 - [ ] **Do dono:** mover `Downloads/- Histórico - mapsmith (CDC)/` (15 conversas, conferidas inteiras) para o histórico do projeto do mapsmith; apagar `CDC/.tmp-chat/` (arquivo temporário do chat).
-- [ ] **Release v0.4.0 no GitHub** — do dono, pela página (a API recusa: «Técnicas específicas» do CEREBRO): tag `v0.4.0`, `.zip` e notas em `CDC/261203-release-v0.4.0-notas.md`. Depois, o chat confere.
 - [ ] Próxima frente: a decidir (F3 outras IAs, F4 lote, ou achar a regra uuid → sessão de agente).
 - [ ] **Do dono, quando quiser:** apagar as 12 pastas `<área>/_descarte-cdc-261201/` (721 arquivos, 103,2 MB, lista em `_LISTA.txt` dentro de cada uma) e `CDC/-para-excluir/` (DEC-021). Compressão do NTFS nas brutas: adiada (análise, opção 4).
 
 ## 💬 Última conversa
-**2026-12-03** — Conversa de chat 3 (continuação): versão 0.4.0 cortada (F2 completa). Próximo: o dono publica a release; depois, a próxima fase.
+**2026-12-10** — Conversa de chat 3 (continuação): release v0.4.0 publicada e conferida. Próximo: decidir a próxima fase (proposta no chat: F4 — exportar em lote as conversas de um Projeto).
