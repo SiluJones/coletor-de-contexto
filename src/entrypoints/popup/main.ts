@@ -12,7 +12,13 @@ import { fetchClaudeConversationRaw } from '../../adapters/claude/fetch-raw';
 import { ClaudeFormatError } from '../../adapters/claude/normalize';
 import { parseClaudeConversationUrl } from '../../adapters/claude/url';
 import { createIdGenerator } from '../../core/ids';
-import { BATCH_KEY, describeBatch, type BatchProgress } from '../../popup/batch';
+import {
+  BATCH_KEY,
+  canResumeBatch,
+  describeBatch,
+  isBatchAlive,
+  type BatchProgress,
+} from '../../popup/batch';
 import { buildCopyText, type CopyKind } from '../../popup/copy';
 import { buildExportDownloads } from '../../popup/export';
 import { exportFolder, inFolder } from '../../popup/folder';
@@ -184,18 +190,28 @@ async function main(): Promise<void> {
 /** Mostra o lote: o botao e o progresso, que o service worker grava em `storage.session`. */
 async function showBatch(tabId: number): Promise<void> {
   batchArea.hidden = false;
+  const defaultLabel = exportAllButton.textContent ?? '';
+  let last: BatchProgress | undefined;
+  // Lote marcado «rodando» sem sinal de vida (o service worker morreu) nao trava o botao: vira
+  // «Continuar», que segue de onde parou.
   const render = (p: BatchProgress | undefined) => {
-    batchStatus.textContent = p ? describeBatch(p) : '';
-    exportAllButton.disabled = !!p?.running;
+    last = p;
+    const now = Date.now();
+    batchStatus.textContent = p ? describeBatch(p, now) : '';
+    exportAllButton.disabled = isBatchAlive(p, now);
+    exportAllButton.textContent = canResumeBatch(p, now)
+      ? `Continuar o lote (faltam ${p!.items!.length - p!.done})`
+      : defaultLabel;
   };
   const stored = await browser.storage.session.get(BATCH_KEY);
   render(stored[BATCH_KEY] as BatchProgress | undefined);
   browser.storage.session.onChanged.addListener((changes) => {
     if (changes[BATCH_KEY]) render(changes[BATCH_KEY].newValue as BatchProgress | undefined);
   });
+  setInterval(() => render(last), 10_000);
   exportAllButton.addEventListener('click', () => {
     exportAllButton.disabled = true;
-    batchStatus.textContent = 'Listando as conversas… (não mude esta aba de página até o fim)';
+    batchStatus.textContent = 'Começando… (não feche nem mude esta aba de página até o fim)';
     void browser.runtime.sendMessage({ type: 'cdc.batch.start', tabId });
   });
 }

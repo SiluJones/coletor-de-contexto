@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { SYNTHETIC_CLAUDE_RAW } from '../tests/synthetic-claude-raw';
 import { SYNTHETIC_NOW, syntheticIds } from '../tests/synthetic-conversation';
-import { conversationFiles, describeBatch, toDataUrl, type BatchProgress } from './batch';
+import {
+  BATCH_STALE_MS,
+  canResumeBatch,
+  conversationFiles,
+  describeBatch,
+  isBatchAlive,
+  toDataUrl,
+  type BatchProgress,
+} from './batch';
 import { DEFAULT_SETTINGS } from './settings';
 
 const ctx = () => ({
@@ -77,7 +85,41 @@ describe('describeBatch', () => {
         files: 45,
         errors: [{ title: 'X', error: 'e' }],
       }),
-    ).toBe('Lote concluído: 22 de 23 conversa(s), 45 arquivo(s). 1 com erro: «X».');
+    ).toBe('Lote concluído: 22 de 23 conversa(s), 45 arquivo(s). 1 com erro: «X» (e).');
     expect(describeBatch({ ...base, error: 'sem lista' })).toBe('Lote parado: sem lista');
+  });
+});
+
+describe('lote parado no meio', () => {
+  const t0 = Date.parse('2026-12-11T09:56:00Z');
+  const items = Array.from({ length: 24 }, (_, i) => ({ id: `id${i}`, title: `c${i}` }));
+  const mid: BatchProgress = {
+    running: true,
+    total: 24,
+    done: 7,
+    ok: 7,
+    files: 14,
+    errors: [],
+    startedAt: '2026-12-11T09:55:40Z',
+    updatedAt: '2026-12-11T09:56:00Z',
+    items,
+  };
+  it('vivo enquanto ha sinal recente; sem sinal, interrompido e retomavel', () => {
+    expect(isBatchAlive(mid, t0 + 5_000)).toBe(true);
+    expect(canResumeBatch(mid, t0 + 5_000)).toBe(false);
+    expect(isBatchAlive(mid, t0 + BATCH_STALE_MS + 1)).toBe(false);
+    expect(canResumeBatch(mid, t0 + BATCH_STALE_MS + 1)).toBe(true);
+    expect(describeBatch(mid, t0 + BATCH_STALE_MS + 1)).toBe(
+      'Lote parado em 7 de 24: interrompido (o Chrome fechou ou desligou a extensão). «Continuar» segue de onde parou.',
+    );
+  });
+  it('aba fechada: parado com o motivo e retomavel; concluido nao retoma', () => {
+    const stopped = { ...mid, running: false, error: 'a aba do lote fechou' };
+    expect(canResumeBatch(stopped, t0)).toBe(true);
+    expect(describeBatch(stopped, t0)).toBe(
+      'Lote parado em 7 de 24: a aba do lote fechou. «Continuar» segue de onde parou.',
+    );
+    expect(canResumeBatch({ ...mid, running: false, done: 24 }, t0)).toBe(false);
+    expect(canResumeBatch(undefined, t0)).toBe(false);
   });
 });

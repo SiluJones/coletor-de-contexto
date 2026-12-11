@@ -27,16 +27,16 @@
 
 ## 🔧 Em Progresso
 - **F2:** concluída na 0.4.0 (todas as levas entregues e conferidas pelo dono). Próxima fase no ROADMAP: F3 (outras IAs) ou F4 (lote e continuidade) — a decidir.
-- **F4 (lote):** «Exportar todas as conversas da conta» entregue (DEC-026, «Não lançado»); roteiro de 2026-12-11 achou dois defeitos (ver «Quebrado»).
+- **F4 (lote):** «Exportar todas as conversas da conta» entregue (DEC-026, «Não lançado»); roteiro de 2026-12-11 ok nos itens 1, 2 e 4 [relatado pelo dono]. Conserto do recomeço gravado (emenda da DEC-026), esperando o roteiro curto.
 - **Alarme do método C (DEC-016):** erros que chegaram a um commit: 0 · WOs seguidas paradas por conteúdo: 0. Incidente externo, fora da conta: o commit `d956c98` (2026-11-27 18:41) foi feito neste repositório por outra sessão do Claude Code (`session_011ThgauW9c7g7b1vQB4YLA5`) com a mensagem de outro projeto («compra da A1 na eFacini…»); o conteúdo são as 6 mudanças do chat, íntegras (conferido). Já empurrado; histórico não reescrito. **Causa** (aviso do KCM `261128-kcm-corrige-leu-02`, que corrige o `261128-kcm-leu-02`) [relatado pelo KCM]: o bloco de git da Camada Zero rodou num terminal que estava na pasta do CDC, o `cd` dele não chegou e o resto commitou aqui com a identidade do dono; nada ficou sem commit em lugar nenhum. O remédio do kit é o `git -C "<pasta>"` em cada linha (v1.170.0, adotado pela DEC-020).
 
 ## ❌ Quebrado / Com Problema
-- **Lote rodou duas vezes** (2026-12-11, medido pelos horários em `Downloads`): a 1.ª parou na 7.ª conversa, a 2.ª recomeçou do zero; 7 conversas com arquivo duplo. Causa a fechar com o resumo final do popup.
-- **A sessão de agente do lote («Reclamação para Anthropic») não saiu**, embora responda 200 lida à mão.
+- **A sessão de agente do lote («Reclamação para Anthropic») não saiu**, embora responda 200 lida à mão; causa não achada, o resumo do lote agora diz o motivo.
 
 ## 📋 Backlog (curto prazo)
 - [ ] **Do dono:** mover `Downloads/- Histórico - mapsmith (CDC)/` (15 conversas, conferidas inteiras) para o histórico do projeto do mapsmith; apagar `CDC/.tmp-chat/` (arquivo temporário do chat).
-- [ ] **Do dono:** print do resumo final do popup do lote (abrir o popup numa aba do claude.ai, sem clicar em nada).
+- [ ] **Roteiro curto do lote** (emenda da DEC-026): recarregar a extensão; em `claude.ai/recents`, «Exportar todas»; fechar a ABA do claude.ai no meio; abrir outra aba do claude.ai e o popup: «Lote parado em n de N…» e o botão «Continuar o lote»; clicar: segue de onde parou, sem `(1)` além da conversa em curso; no fim, o resumo (print se houver erro, sobretudo da «Reclamação para Anthropic»).
+- [ ] **Do dono:** apagar os duplicados do lote de 2026-12-11 (2.ª bruta e `(simples) (1).md` de mapsmith 19, GoT Planner 6, ClearDrop 2, Mapoteca 25, CDC 3, Merge do template-update KCM, Greeting) e a pasta `.output/chrome-mv3-old-1797016169` (build velho, fora do git).
 - [ ] **Do dono, quando quiser:** apagar as 12 pastas `<área>/_descarte-cdc-261201/` (721 arquivos, 103,2 MB, lista em `_LISTA.txt` dentro de cada uma) e `CDC/-para-excluir/` (DEC-021). Compressão do NTFS nas brutas: adiada (análise, opção 4).
 
 ## 💬 Última conversa

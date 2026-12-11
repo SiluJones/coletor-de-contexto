@@ -6,6 +6,7 @@
 ## [Não lançado]
 ### Adicionado
 - «Exportar todas as conversas da conta» no popup, em qualquer página do claude.ai: as conversas não arquivadas e as sessões de agente fora da lista, uma por vez com 1,5 s entre elas, cada uma na subpasta do seu histórico; roda no service worker, com o progresso no popup (DEC-026).
+- Lote parado no meio (aba fechada, extensão desligada pelo Chrome) continua de onde parou pelo botão «Continuar o lote», em vez de recomeçar e baixar de novo; o resumo diz o motivo de cada erro (DEC-026, emenda).
 
 ## [0.4.0] — 2026-12-03
 Exportar direto para a pasta do histórico, com um popup de um botão só — e as sessões de agente (Cowork remoto) também. Fecha a F2.
