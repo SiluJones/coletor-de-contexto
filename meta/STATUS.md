@@ -27,6 +27,7 @@
 
 ## 🔧 Em Progresso
 - **F2:** concluída na 0.4.0 (todas as levas entregues e conferidas pelo dono). Próxima fase no ROADMAP: F3 (outras IAs) ou F4 (lote e continuidade) — a decidir.
+- **F4 (lote):** «Exportar todas as conversas da conta» entregue (DEC-026, «Não lançado»), esperando o roteiro.
 - **Alarme do método C (DEC-016):** erros que chegaram a um commit: 0 · WOs seguidas paradas por conteúdo: 0. Incidente externo, fora da conta: o commit `d956c98` (2026-11-27 18:41) foi feito neste repositório por outra sessão do Claude Code (`session_011ThgauW9c7g7b1vQB4YLA5`) com a mensagem de outro projeto («compra da A1 na eFacini…»); o conteúdo são as 6 mudanças do chat, íntegras (conferido). Já empurrado; histórico não reescrito. **Causa** (aviso do KCM `261128-kcm-corrige-leu-02`, que corrige o `261128-kcm-leu-02`) [relatado pelo KCM]: o bloco de git da Camada Zero rodou num terminal que estava na pasta do CDC, o `cd` dele não chegou e o resto commitou aqui com a identidade do dono; nada ficou sem commit em lugar nenhum. O remédio do kit é o `git -C "<pasta>"` em cada linha (v1.170.0, adotado pela DEC-020).
 
 ## ❌ Quebrado / Com Problema
@@ -34,8 +35,8 @@
 
 ## 📋 Backlog (curto prazo)
 - [ ] **Do dono:** mover `Downloads/- Histórico - mapsmith (CDC)/` (15 conversas, conferidas inteiras) para o histórico do projeto do mapsmith; apagar `CDC/.tmp-chat/` (arquivo temporário do chat).
-- [ ] Próxima frente: a decidir (F3 outras IAs, F4 lote, ou achar a regra uuid → sessão de agente).
+- [ ] **Roteiro do dono no navegador** (DEC-026, spec `specs/261211-f4-exportar-todas.md`): recarregar a extensão; abrir o popup em `claude.ai/recents` e clicar «Exportar todas as conversas da conta»; conferir os 4 itens do último critério da spec.
 - [ ] **Do dono, quando quiser:** apagar as 12 pastas `<área>/_descarte-cdc-261201/` (721 arquivos, 103,2 MB, lista em `_LISTA.txt` dentro de cada uma) e `CDC/-para-excluir/` (DEC-021). Compressão do NTFS nas brutas: adiada (análise, opção 4).
 
 ## 💬 Última conversa
-**2026-12-10** — Conversa de chat 3 (continuação): release v0.4.0 publicada e conferida. Próximo: decidir a próxima fase (proposta no chat: F4 — exportar em lote as conversas de um Projeto).
+**2026-12-11** — Conversa de chat 3 (continuação): lote «Exportar todas as conversas da conta» gravado (DEC-026), esperando o roteiro do dono.

@@ -43,6 +43,8 @@ Depois, em `chrome://extensions`: ligue o **Modo do desenvolvedor**, clique em *
 
 **Copiar conversa** põe a conversa inteira em Markdown simples na área de transferência (com as mesmas opções); **Copiar última resposta** copia só o texto da última resposta da IA — bom para colar num handoff.
 
+**Exportar todas as conversas da conta** (no popup, em qualquer página do claude.ai): exporta, uma por vez e com uma pausa entre elas, todas as conversas não arquivadas e as sessões de agente, cada uma na subpasta do seu histórico. Pode fechar o popup: o progresso aparece quando ele é reaberto. Não mude a aba de página até o fim.
+
 **Reprocessar arquivos guardados**, na página da engrenagem (abre de qualquer aba): ali você escolhe ou arrasta respostas brutas (`cdc-raw/…json`) ou JSONs do CDC (`.cdc.json`) já guardados e gera deles os outros formatos — sem buscar a conversa de novo, mesmo que ela não exista mais no claude.ai. Os arquivos caem em `Downloads/cdc-reprocessado/<data-hora>/`.
 
 A resposta bruta é salva antes de qualquer outro formato: se o claude.ai mudar o formato e a exportação falhar, ela já está em `cdc-raw/`, na subpasta da exportação — é o que serve para consertar.

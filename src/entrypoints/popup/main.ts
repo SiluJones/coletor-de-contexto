@@ -2,6 +2,8 @@
 // - «Exportar»: baixa os formatos marcados — Markdown simples, resposta bruta, Lunoda, JSON do CDC
 //   (DEC-011, DEC-012, DEC-015); a bruta sai primeiro, como veio da API;
 // - «Copiar conversa» / «Copiar última resposta»: poe o texto na area de transferencia (DEC-013);
+// - «Exportar todas as conversas da conta»: o lote, em qualquer pagina do claude.ai; roda no service
+//   worker (`background.ts`) e o popup mostra o progresso (DEC-026);
 // - a engrenagem abre a pagina `reprocess.html`, «Configuracoes e reprocessar» (DEC-017, DEC-023).
 // Formatos, opcoes e o modelo da subpasta (DEC-022) se escolhem nessa pagina e ficam em
 // chrome.storage.local; o popup so os le e mostra o resumo (DEC-023).
@@ -10,6 +12,7 @@ import { fetchClaudeConversationRaw } from '../../adapters/claude/fetch-raw';
 import { ClaudeFormatError } from '../../adapters/claude/normalize';
 import { parseClaudeConversationUrl } from '../../adapters/claude/url';
 import { createIdGenerator } from '../../core/ids';
+import { BATCH_KEY, describeBatch, type BatchProgress } from '../../popup/batch';
 import { buildCopyText, type CopyKind } from '../../popup/copy';
 import { buildExportDownloads } from '../../popup/export';
 import { exportFolder, inFolder } from '../../popup/folder';
@@ -30,6 +33,9 @@ const copyConversationButton = $<HTMLButtonElement>('copy-conversation');
 const copyLastButton = $<HTMLButtonElement>('copy-last');
 const actionButtons = [exportButton, copyConversationButton, copyLastButton];
 const summaryEl = $<HTMLParagraphElement>('summary');
+const batchArea = $<HTMLDivElement>('batch');
+const exportAllButton = $<HTMLButtonElement>('export-all');
+const batchStatus = $<HTMLParagraphElement>('batch-status');
 
 /** Preferencias lidas ao abrir o popup (a pagina de configuracoes as muda; o popup fecha ao abri-la). */
 let settings: ExportSettings = parseSettings(undefined);
@@ -78,8 +84,14 @@ $<HTMLButtonElement>('settings').addEventListener('click', () => {
 async function main(): Promise<void> {
   const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
   const conversationId = parseClaudeConversationUrl(tab?.url);
+  // O lote vale em qualquer pagina do claude.ai (DEC-026).
+  if (tab?.id && tab.url?.startsWith('https://claude.ai/')) await showBatch(tab.id);
   if (!tab?.id || !conversationId) {
-    say('Abra uma conversa do Claude (claude.ai/chat/…) e clique no ícone de novo.');
+    say(
+      batchArea.hidden
+        ? 'Abra uma conversa do Claude (claude.ai/chat/…) e clique no ícone de novo.'
+        : 'Abra uma conversa para exportá-la, ou exporte todas abaixo.',
+    );
     return;
   }
   const tabId = tab.id;
@@ -167,6 +179,25 @@ async function main(): Promise<void> {
     });
   copyConversationButton.addEventListener('click', copy('conversation'));
   copyLastButton.addEventListener('click', copy('lastReply'));
+}
+
+/** Mostra o lote: o botao e o progresso, que o service worker grava em `storage.session`. */
+async function showBatch(tabId: number): Promise<void> {
+  batchArea.hidden = false;
+  const render = (p: BatchProgress | undefined) => {
+    batchStatus.textContent = p ? describeBatch(p) : '';
+    exportAllButton.disabled = !!p?.running;
+  };
+  const stored = await browser.storage.session.get(BATCH_KEY);
+  render(stored[BATCH_KEY] as BatchProgress | undefined);
+  browser.storage.session.onChanged.addListener((changes) => {
+    if (changes[BATCH_KEY]) render(changes[BATCH_KEY].newValue as BatchProgress | undefined);
+  });
+  exportAllButton.addEventListener('click', () => {
+    exportAllButton.disabled = true;
+    batchStatus.textContent = 'Listando as conversas… (não mude esta aba de página até o fim)';
+    void browser.runtime.sendMessage({ type: 'cdc.batch.start', tabId });
+  });
 }
 
 void main();

@@ -529,3 +529,27 @@ O «mapsmith 13» é uma sessão `product:cowork-remote` (armadilha 20): abre em
 - Sessão renomeada depois de aberta a aba, ou duas com o mesmo título, não exporta até a aba e o título baterem.
 - Teste com sessões reais fora do repositório: `CDC_CLAUDE_SESSIONS_DIR` (pasta com brutas de sessão).
 - Medido no mapsmith 13: `(simples).md` com 7 turnos (5 pedidos e 2 respostas a perguntas), 30,7 KB.
+
+---
+
+## DEC-026 — «Exportar todas as conversas da conta», no service worker, uma por vez
+**Data:** 2026-12-11 · **Status:** aceita (escolha do dono: «vamos de (A) exportar todas as conversas da conta, com a sessão de agente pelo identificador»; spec `specs/261211-f4-exportar-todas.md`)
+
+### Contexto
+O dono apaga as conversas depois de exportar: em 2026-12-10 a conta tinha 22 conversas não arquivadas, uma por Projeto na maioria — o lote por Projeto economizaria pouco. Medido em 2026-12-11: as 23 da lista respondem em `chat_conversations/{uuid}`, inclusive as 11 com `workspace_session_id`; uma sessão `cowork-remote` fica fora da lista. O `workspace_session_id` não serve para a sessão de agente aberta numa aba (ela não está na lista), então a exportação de UMA sessão pelo popup segue pelo título (DEC-025).
+
+### Decisão
+- Botão «Exportar todas as conversas da conta» no popup, em qualquer página do claude.ai. O lote roda no service worker (`src/entrypoints/background.ts`), com `executeScript` na aba onde o popup abriu (a permissão `activeTab` dela); o popup pode fechar. Nenhuma permissão nova.
+- Lista (`listClaudeConversations`, na página): as conversas não arquivadas de cada organização com chat (`chat_conversations_v2`, páginas de 100) e as sessões `cowork-remote` fora dela — estas buscadas direto pelo id (`fetchClaudeConversationRaw(id, {sessionId})`), sem título; a bruta guarda o id da sessão como `uuid` e o `session_url` como `url`.
+- Uma conversa por vez, 1,5 s entre elas; cada uma como o «Exportar» (formatos marcados, subpasta do modelo, bruta primeiro). Erro numa conversa entra no resumo e o lote segue. Downloads como `data:` URL (o service worker não tem `createObjectURL`).
+- Progresso e resumo em `chrome.storage.session` (`cdc.batch`), lidos pelo popup.
+
+### Alternativas consideradas
+- **Lote por Projeto** — hoje 1 conversa por Projeto na maioria.
+- **Rodar no popup** — o popup fecha ao perder o foco e mataria o lote.
+- **Rodar na página de configurações** — precisaria achar a aba do claude.ai sem a permissão `tabs`.
+
+### Consequências
+- Emenda a DEC-007 no ponto «uma conversa por clique»: o lote é um clique para N conversas, ainda sob demanda e com intervalo, nunca em segundo plano sozinho.
+- A aba não pode mudar de página durante o lote (a permissão `activeTab` cai); o popup avisa.
+- Conversa já exportada sai de novo (o Chrome numera o nome repetido); pular as já exportadas fica para depois.

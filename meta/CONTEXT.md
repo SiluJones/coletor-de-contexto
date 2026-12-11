@@ -34,9 +34,9 @@ coletor-de-contexto/
 ├── specs/                       # uma spec por feature (AAMMDD-nome.md)
 ├── logs/                        # um arquivo por dia (AAAA-MM-DD.md)
 └── src/                         # F1 (scaffold: wo0001)
-    ├── entrypoints/             # popup, content script, background (convenção WXT) · `reprocess/` (página «Configurações e reprocessar», aberta pela engrenagem do popup — DEC-017, DEC-023)
-    ├── adapters/claude/         # url.ts (reconhece a conversa) · fetch-raw.ts (busca bruta, injetada na aba) · normalize.ts (resposta → Conversation) · session.ts (sessão de agente → formato do chat, DEC-025)
-    ├── popup/                   # partes puras do popup: export.ts (resposta → arquivos dos formatos marcados) · copy.ts (texto do «Copiar») · settings.ts (preferências) · folder.ts (subpasta em Downloads, DEC-022) · raw-dump.ts (formato «Resposta bruta») · reprocess.ts (reconhece o arquivo guardado e gera os formatos)
+    ├── entrypoints/             # popup, content script, background (convenção WXT; `background.ts` roda o lote, DEC-026) · `reprocess/` (página «Configurações e reprocessar», aberta pela engrenagem do popup — DEC-017, DEC-023)
+    ├── adapters/claude/         # url.ts (reconhece a conversa) · fetch-raw.ts (busca bruta, injetada na aba) · list.ts (lista do lote, DEC-026) · normalize.ts (resposta → Conversation) · session.ts (sessão de agente → formato do chat, DEC-025)
+    ├── popup/                   # partes puras do popup: export.ts (resposta → arquivos dos formatos marcados) · copy.ts (texto do «Copiar») · settings.ts (preferências) · folder.ts (subpasta em Downloads, DEC-022) · batch.ts (partes puras do lote, DEC-026) · raw-dump.ts (formato «Resposta bruta») · reprocess.ts (reconhece o arquivo guardado e gera os formatos)
     ├── core/                    # model.ts (modelo canônico), ids.ts, dates.ts; testes *.test.ts ao lado
     ├── exporters/               # lunoda-types.ts · lunoda-build.ts (Conversation → entrada) · lunoda-json.ts · lunoda-md.ts · simple-md.ts · cdc-json.ts
     └── tests/                   # synthetic-conversation.ts + fixtures/ (par sintético do Lunoda; respostas do Claude, sintéticas, depois das capturas)
@@ -153,7 +153,7 @@ interface FileWrite { path: string; kind: 'create' | 'edit'; text?: string; oldT
 3. **Achatar a árvore da conversa** — percorrer todas as mensagens em ordem mistura ramos abandonados com o ramo atual → seguir o caminho até `current_leaf_message_uuid`.
 4. **Gerar datas do MD em UTC** — o Lunoda escreve o cabeçalho em hora local (`02/09/26 14:51` para `17:51Z` em UTC-3) → ISO UTC no front matter e no JSON, hora local só nos campos «Criado em/Modificado em».
 5. **Perder os dois espaços no fim da linha** — editor ou formatter que remove espaço final quebra o layout do MD → excluir os exporters e as fixtures `.md` do trim automático e cobrir no teste de ouro.
-6. **Varrer o histórico em segundo plano** — automação contínua de endpoint interno é área cinzenta nos Termos de Uso e chama limitação de taxa → só sob demanda, uma conversa por clique no MVP (DEC-007).
+6. **Varrer o histórico em segundo plano** — automação contínua de endpoint interno é área cinzenta nos Termos de Uso e chama limitação de taxa → só sob demanda, uma conversa por clique no MVP (DEC-007). O lote «Exportar todas» (DEC-026) é sob demanda: um clique, uma conversa por vez, 1,5 s entre elas.
 7. **Título como nome de arquivo cru** — título com `: ? / \ * " < > |` quebra o download no Windows → sanitizar o nome do arquivo, nunca o `title` do conteúdo.
 8. **`npm install` antes de existir entrypoint** — o `postinstall` roda `wxt prepare`, que falha com «No entrypoints found» se `src/entrypoints/` estiver vazio → em projeto novo, criar os arquivos antes de instalar.
 9. **Subir o TypeScript para a versão mais nova** — em 2026-10-16 o `typescript-eslint` 8.71 exigia `typescript <6.1.0`, e a mais nova era a 7.0 → o projeto fixa a 6.0; só subir quando o `typescript-eslint` aceitar (`npm view typescript-eslint peerDependencies`).

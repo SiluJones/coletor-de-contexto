@@ -189,6 +189,16 @@ describe('normalizeClaudeSession', () => {
     expect(() => normalizeClaudeSession({ ...raw(), version: 2 })).toThrow(ClaudeFormatError);
   });
 
+  it('com `url` no embrulho (sessao achada pela lista, DEC-026), o link e ele', () => {
+    const c2 = normalizeClaudeSession({
+      ...raw(),
+      uuid: 'cse_sintetico',
+      url: 'https://claude.ai/code/x',
+    });
+    expect(c2.url).toBe('https://claude.ai/code/x');
+    expect(c2.sourceId).toBe('cse_sintetico');
+  });
+
   it('normalizeClaudeRaw escolhe pelo formato', () => {
     expect(normalizeClaudeRaw(raw()).title).toBe('Sintética 2');
     expect(() => normalizeClaudeRaw({ uuid: 'x' })).toThrow(ClaudeFormatError);

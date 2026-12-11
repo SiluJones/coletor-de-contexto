@@ -3,7 +3,7 @@
  *
  * A sessao abre em `claude.ai/chat/<uuid>`, mas nao mora em `chat_conversations`: os eventos dela
  * vem de `/v1/code/sessions/cse_…/events` (armadilha 20 do CONTEXT). O CDC grava a bruta dela como um
- * embrulho — `{format: 'claude-session-events', version: 1, uuid, name, session, events}`, com o
+ * embrulho — `{format: 'claude-session-events', version: 1, uuid, name, url?, session, events}`, com o
  * objeto da sessao e os eventos como vieram, em ordem de `sequence_num` — e aqui o converte para o
  * formato de `chat_messages`, para reaproveitar o normalizador do chat inteiro (ramo, juncao de
  * respostas seguidas, escritas de arquivo da DEC-019).
@@ -183,7 +183,10 @@ export function normalizeClaudeSession(raw: unknown): Conversation {
   if ((shape.chat_messages as unknown[]).length === 0) {
     throw new ClaudeFormatError('a sessao nao tem nenhuma mensagem');
   }
-  return normalizeClaudeConversation(shape);
+  const conversation = normalizeClaudeConversation(shape);
+  // Sessao achada pela lista de sessoes (DEC-026): sem uuid de chat, o link e o `session_url`.
+  const url = isObj(raw) && typeof raw.url === 'string' ? raw.url : null;
+  return url ? { ...conversation, url } : conversation;
 }
 
 /**

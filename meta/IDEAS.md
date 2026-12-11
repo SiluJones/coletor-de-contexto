@@ -24,10 +24,6 @@ Hoje o Lunoda importa só `.json`. Os marcadores `<!-- CONTEUDO:INICIO/FIM -->` 
 ### 2026-10-16 — Modo «continuar entrada»
 Exportar só os turnos novos de uma conversa já exportada e anexá-los à entrada existente do Lunoda, preservando os IDs dos blocos antigos. Combina com o uso real: projetos longos com conversas que continuam.
 
-### 2026-10-16 — Exportar uma pasta de Projeto do claude.ai inteira
-Várias conversas num único `.json` do Lunoda (várias `entries`), disparado à mão e com intervalo entre requisições (DEC-007).
-**[2026-12-10] Medido no Chrome do dono (só leitura):** a lista de um Projeto vem de `/api/organizations/{org}/projects/{uuid}/conversations_v2?limit=&offset=` (`data` + `pagination` com `total` e `has_more`); cada item traz `uuid`, `name`, `created_at`, `updated_at` e `workspace_session_id` (o `cse_…` quando a conversa é sessão de agente — a ligação uuid → sessão que faltava na DEC-025). Mas a conta inteira tem hoje **22 conversas não arquivadas** (nenhuma arquivada): 1 por Projeto na maioria, 5 no maior; o mapsmith tem só a 19. O dono apaga a conversa depois de exportar — então o lote por Projeto economiza pouco hoje. 10 das 22 têm `workspace_session_id`.
-
 ### 2026-10-16 — Ramos como versões
 Exportar respostas regeneradas ou pedidos editados (ramos da árvore) em vez de só o ramo atual. Como `version` já é o número do turno (DEC-008), os ramos precisariam de outro mecanismo — por exemplo, um bloco a mais com subtítulo «Claude (alternativa 2)».
 
@@ -61,6 +57,7 @@ As respostas de trabalho do Claude têm centenas de `tool_use`/`tool_result` (at
 ---
 
 ## ✅ Concluídas
+- **Exportar uma pasta de Projeto do claude.ai inteira** (ideia de 2026-10-16) — virou «Exportar todas as conversas da conta» em 2026-12-11 (DEC-026), porque o dono apaga as conversas depois de exportar (22 na conta, 1 por Projeto na maioria). As medições da lista por Projeto (`projects/{uuid}/conversations_v2`) estão no log de 2026-12-10.
 - **Ler sessões de agente (Cowork remoto)** (2026-12-03; pedido do dono depois do 404 do mapsmith 13) — feito no mesmo dia (DEC-025): busca pelo título da aba, bruta em embrulho de eventos, normalizador do chat reaproveitado. Aberto: achar a regra uuid → sessão, para não depender do título.
 - **Ícone próprio da extensão** (pedido do dono, nota `261109-0952`) — feito em 2026-12-01 (DEC-022): proposta B, «conversa vira página», de quatro num canvas de design.
 - **Exportar já na pasta do histórico** (proposta do chat, 2026-12-01; a forma escolhida do «nome de arquivo configurável») — feito em 2026-12-01 (DEC-022): subpasta com modelo, padrão `- Histórico - {projeto} (CDC)`.
