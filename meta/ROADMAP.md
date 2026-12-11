@@ -38,9 +38,9 @@
 **Objetivo:** ChatGPT (API interna) e Gemini (DOM) produzindo o mesmo modelo canônico.
 - Cada adaptador com fixture e teste próprios.
 
-## 🟡 F4 — Lote e continuidade *(em curso)*
+## 🟡 F4 — Lote e continuidade *(em curso; lote entregue na 0.5.0)*
 **Objetivo:** várias conversas por vez e continuação de entradas já exportadas.
-- [x] Exportar todas as conversas da conta, com intervalo entre requisições (DEC-026) — no lugar da pasta de Projeto, porque o dono apaga as conversas depois de exportar; entregue em 2026-12-11, roteiro pendente.
+- [x] Exportar todas as conversas da conta, com intervalo entre requisições (DEC-026) — no lugar da pasta de Projeto, porque o dono apaga as conversas depois de exportar; entregue na 0.5.0 (2026-12-11), roteiro do dono ok, com o «Continuar o lote» da emenda.
 - [ ] Modo «continuar entrada» / pular as já exportadas.
 
 ---

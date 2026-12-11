@@ -4,6 +4,10 @@
 > **Cresce**: entradas novas no topo. Registra só o que foi de fato concluído/entregue.
 
 ## [Não lançado]
+
+## [0.5.0] — 2026-12-11
+Exportar todas as conversas da conta de uma vez, com o lote seguindo de onde parou se for interrompido.
+
 ### Adicionado
 - «Exportar todas as conversas da conta» no popup, em qualquer página do claude.ai: as conversas não arquivadas e as sessões de agente fora da lista, uma por vez com 1,5 s entre elas, cada uma na subpasta do seu histórico; roda no service worker, com o progresso no popup (DEC-026).
 - Lote parado no meio (aba fechada, extensão desligada pelo Chrome) continua de onde parou pelo botão «Continuar o lote», em vez de recomeçar e baixar de novo; o resumo diz o motivo de cada erro (DEC-026, emenda).

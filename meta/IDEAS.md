@@ -49,6 +49,9 @@ As respostas de trabalho do Claude têm centenas de `tool_use`/`tool_result` (at
 
 ---
 
+### 2026-12-11 — Conversa em andamento no lote
+Uma conversa aberta há minutos («Aguardando você») deu erro de formato no lote (`current_leaf_message_uuid` não é texto). Em vez de erro, dizer «conversa em andamento — exporte depois» (ou pular no lote). Ver STATUS, «Quebrado».
+
 ## 🛌 Adiadas
 - **Backup automático periódico** — adiada porque automação contínua de endpoint interno é a parte mais exposta a Termos de Uso e a limite de taxa (DEC-007) — **volta quando** o dono pedir explicitamente backup sem clique.
 - **Baixar os binários dos arquivos (zip)** — adiada porque exige mais endpoints, permissões e tamanho (DEC-005) — **volta quando** a referência por nome não bastar num caso real.
