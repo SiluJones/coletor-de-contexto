@@ -52,6 +52,9 @@ As respostas de trabalho do Claude têm centenas de `tool_use`/`tool_result` (at
 ### 2026-12-11 — Conversa em andamento no lote
 Uma conversa aberta há minutos («Aguardando você») deu erro de formato no lote (`current_leaf_message_uuid` não é texto). Em vez de erro, dizer «conversa em andamento — exporte depois» (ou pular no lote). Ver STATUS, «Quebrado».
 
+### 2026-12-12 — Pular as não mudadas, com registro local [proposto pelo assistente]
+Forma barata do «pular as já exportadas» da F4: a cada exportação, guardar em `chrome.storage.local` o `uuid` → `updated_at` exportado; o lote pula a conversa cujo `updated_at` não mudou. Não precisa ler o disco (a extensão não lê pastas sem o dono escolher uma). Limite: o registro é por navegador e se perde ao trocar a pasta da extensão (armadilha 17). Ressalva: como o dono apaga as conversas depois de exportar (DEC-026), o que sobra na conta tende a ser conversa viva, que mudou — medir quantas pulariam antes de construir. O «continuar entrada» (anexar à entrada do Lunoda) só vale se o dono ainda importa no Lunoda: o padrão hoje é «simples + bruta» (DEC-015).
+
 ## 🛌 Adiadas
 - **Backup automático periódico** — adiada porque automação contínua de endpoint interno é a parte mais exposta a Termos de Uso e a limite de taxa (DEC-007) — **volta quando** o dono pedir explicitamente backup sem clique.
 - **Baixar os binários dos arquivos (zip)** — adiada porque exige mais endpoints, permissões e tamanho (DEC-005) — **volta quando** a referência por nome não bastar num caso real.
